@@ -1,8 +1,7 @@
 from contextlib import contextmanager
 
+import settings
 import loguru
-
-from Model import Model, loguru_disable
 
 @contextmanager
 def loguru_disable(name):
@@ -22,22 +21,18 @@ class Controller:
 			yield
 		finally:
 			loguru.logger.enable(name)
+
 	def __init__(self,model,view):
 		self.model=model
 		self.view=view
 
 	@loguru_disable("androguard")
 	def analyse(self, folder):
-		print("analyse")
 		self.model.analyse_allT(folder, False)
-		#self.model.separate(folder)
 
 	def analyse_cli(self,folder):
-		print("analyse_cli")
-		#self.model.separate(folder)
 		self.model.analyse_allT(folder,True)
-		#TODO: improve
-		f=open("result.json","a")
+		f=open(settings.resultFile,"a")
 		res=self.model.get_data_export()
 		f.write(res)
 		f.close()
@@ -50,7 +45,6 @@ class Controller:
 
 	def getApps(self):
 		return(self.model.getApplis())
-		#print(self.model.getApplis())
 
 	def getGen(self):
 		return(self.model.getGeneral())
@@ -75,17 +69,5 @@ class Controller:
 
 	def getSocial(self):
 		return(self.model.getSocial())
-
-	# def getIAPStat(self):
-	# 	return(self.model.getIAPStat())
-	#
-	# def getSocialStat(self):
-	# 	return(self.model.getSocialStat())
-	#
-	# def getAdsStat(self):
-	# 	return(self.model.getAdsStat())
-	#
-	# def getStructureStat(self):
-	# 	return(self.model.getStructureStat())
 
 

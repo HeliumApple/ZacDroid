@@ -15,11 +15,13 @@ import application
 
 from concurrent.futures import as_completed
 
+# TODO: translate
+import settings
+
 """contiens les IDs des applications avec le nom correspondant"""
 #translation_file="translation_file.txt"
 #mode=""
 
-# "POST_NOTIFICATIONS" amongst .xml in resources
 
 def strToBool(string):
 	"""convert string value to boolean type
@@ -66,11 +68,9 @@ def GetStoreInfo(application):
 			same application objet with relevant values
 	"""
 	try:
-		asdf=0
 		infos = app(application.id)
-		#print(application.id)
 	except:
-		print("couldn't find",application.id)
+		print("Couldn't find",application.id)
 		#TODO: make this safer
 		application.Title=application.id
 		return 0
@@ -96,6 +96,7 @@ def GetStoreInfo(application):
 	if(infos["title"] is not None):
 		application.Title=infos["title"]
 	prices = infos["inAppProductPrice"]
+
 	if(prices is not None):
 		prices = prices.split()
 		minprice=prices[0][1:]
@@ -113,20 +114,21 @@ def GetStoreInfo(application):
 			application.PrivacyPolicy = True
 	return 1
 
-def getContext(i,fileLines):
+def getContext(i,fileLines,width):
 	"""
 	get the context around a given line of a file
 	:param i: the index of the concerned line
 	:param fileLines: list containing the lines of a file
+	:param width: how many lines of code around the specified line will be returned
 	:return: a string of the lines before and after the concerned line
 	"""
-	width=10
-	con=""
+	#width=10
+	context=""
 	if i>width and i<(len(fileLines)-width):
 		for l in range(i-width,i+width):
-			con=con+fileLines[l]
+			context=context+fileLines[l]
 
-	return con
+	return context
 
 
 file_count=0
@@ -473,6 +475,7 @@ notif_t="android.permission.POST_NOTIFICATIONS"
 notif_m="com.google.firebase.messaging"
 
 """compile regex for the test terms"""
+
 test_one = re.compile(test1, re.IGNORECASE)
 test_two = re.compile(test2, re.IGNORECASE)
 test_three = re.compile(test3, re.IGNORECASE)
@@ -558,14 +561,9 @@ class Model:
 	reals=Truths_final.Truth_final()
 	list_truths_two=reals.loadTruth_final("datasets/donne_vrai_phase_fin_whatC.xlsx")
 	final_Truth = reals.getTruths_final()
+	list_Truths = final_Truth
 
-	# reals_two=Truths_two.Truth_two()
-	# reals_two.loadTruth_two("datasets/olds/Donnees_vraies_phase2_14_11_2024.xlsx")
-	# list_Truths_two=reals_two.getTruths_two()
 
-	list_Truths = final_Truth# | list_Truths_two
-
-	#print("len all=",len(list_Truths),"len two=",len(list_Truths_two),"len one=",len(final_Truth))
 
 	def getOtherApp(self,app):
 		"""
@@ -575,6 +573,7 @@ class Model:
 		:return: application object taken from list_Truths and containing the true values
 		"""
 		exist=False
+
 		if (app.Title in self.list_Truths):
 			exist = True
 		elif (app.id in self.translation):
@@ -582,18 +581,18 @@ class Model:
 			if (app.Title in self.list_Truths):
 				exist = True
 			else:
-				print(app.Title, "was never found :(")
+				print(app.Title, "was never found.")
 
 		if (exist):
 			return self.list_Truths[app.Title]
 		else:
-			print(app.Title,"was not found I guess",app.id)
+			print(app.Title,"was not found, id is:",app.id)
 			return None
 
 	def __init__(self):
 		self.listApplis=[]
-		self.translation = loadTranslation("extra/all_free_ids_named_translation.txt", mode=0)
-		self.translation_name_to_id = loadTranslation("extra/all_free_ids_named_translation.txt",mode=1)
+		self.translation = loadTranslation(settings.translation.translationFile, mode=0)
+		self.translation_name_to_id = loadTranslation(settings.translation.translationFile,mode=1)
 
 	def getApplis(self):
 		return self.list_applis
@@ -788,9 +787,9 @@ class Model:
 
 			appli.id = applications['id']
 			#appli.name = applications['name']
+			#TODO: check this
 			appli.name = "ABCD"
 			appli.consummableIAP = strToBool(applications['consummableIAP'])
-			#print(appli.name,appli.consummableIAP)
 			appli.permanentIAP = strToBool(applications['permanentIAP'])
 			appli.subIAP = strToBool(applications['subIAP'])
 
@@ -821,7 +820,6 @@ class Model:
 			appli.test6 = strToBool(applications['test6'])
 			appli.test7 = strToBool(applications['test7'])
 			appli.test8 = strToBool(applications['test8'])
-			#appli.test4 = appli.test2 and appli.test3
 
 			appli.test9 = strToBool(applications['test9'])
 			appli.test10 = strToBool(applications['test10'])
@@ -978,7 +976,6 @@ class Model:
 				tested.append(comp["test"][7])
 
 				test[0].append([curr[0], self.colors[3]])
-				#test[0].append([id,self.colors[3]])
 				test[1].append([curr[1], self.colors[tested[0]]])
 				test[2].append([curr[2], self.colors[tested[1]]])
 				test[3].append([curr[3], self.colors[tested[2]]])
@@ -1113,87 +1110,6 @@ class Model:
 
 		return test
 
-	# def getIAPStat(self):
-	# 	#name,precision,rappel
-	# 	stater=[[],[],[]]
-	# 	for count in range(0,len(self.list_applis)):
-	# 		#print(self.list_applis[count].Title)
-	# 		if (self.list_applis[count].Title in self.list_Truths):
-	# 			#TODO: else for when app isn't in truth file
-	# 			res = self.list_Truths[self.list_applis[count].Title]
-	# 			curr=self.list_applis[count].getIAPStat(res)
-	#
-	# 			stater[0].append(self.list_applis[count].Title)
-	# 			stater[1].append(self.calcPrecision(curr))
-	# 			stater[2].append(self.calcRappel(curr))
-	# 	return stater
-	#
-	# def getSocialStat(self):
-	# 	#name,precision,rappel
-	# 	statery=[[],[],[]]
-	# 	for count in range(0,len(self.list_applis)):
-	# 		#print(self.list_applis[count].Title)
-	# 		if (self.list_applis[count].Title in self.list_Truths):
-	# 			res = self.list_Truths[self.list_applis[count].Title]
-	# 		#if (self.list_applis[count].Title in self.list_Truths):
-	# 			curr=self.list_applis[count].getSocialStat(res)
-	# 			statery[0].append(self.list_applis[count].Title)
-	# 			statery[1].append(self.calcPrecision(curr))
-	# 			statery[2].append(self.calcRappel(curr))
-	# 	return statery
-	#
-	# def getAdsStat(self):
-	# 	stats=[[],[],[],[],[]]
-	# 	#name,precision,rappel
-	# 	stater=[[],[],[]]
-	# 	for count in range(0,len(self.list_applis)):
-	# 		#print(self.list_applis[count].Title)
-	# 		if (self.list_applis[count].Title in self.list_Truths):
-	# 			res = self.list_Truths[self.list_applis[count].Title]
-	# 		#if (self.list_applis[count].Title in self.list_Truths):
-	# 			curr=self.list_applis[count].getAdsStat(res)
-	# 			stater[0].append(self.list_applis[count].Title)
-	# 			stater[1].append(self.calcPrecision(curr))
-	# 			stater[2].append(self.calcRappel(curr))
-	# 	return stater
-	#
-	# def getStructureStat(self):
-	# 	stats=[[],[],[],[],[]]
-	# 	#name,precision,rappel
-	# 	stater=[[],[],[]]
-	# 	for count in range(0,len(self.list_applis)):
-	# 		#print(self.list_applis[count].Title)
-	# 		if (self.list_applis[count].Title in self.list_Truths):
-	# 			res = self.list_Truths[self.list_applis[count].Title]
-	# 		#if (self.list_applis[count].Title in self.list_Truths):
-	# 			curr=self.list_applis[count].getStructureStat(res)
-	# 			stater[0].append(self.list_applis[count].Title)
-	# 			stater[1].append(self.calcPrecision(curr))
-	# 			stater[2].append(self.calcRappel(curr))
-	# 	return stater
-	#
-	# # def getTestStat(self):
-	# # 	stats=[[],[],[],[],[],[]]
-	# # 	stater=[[],[],[]]
-	# # 	for count in range(0,len(self.list_applis)):
-	# # 		res=self.list_Truths[self.list_applis[count].Title]
-	# # 		curr=self.list_applis[count].getTestStat(test)
-	# # 		stater[0].append(self.list_applis[count].Title)
-	# # 		stater[1].append(self.calcPrecision(curr))
-	# # 		stater[2].append(self.calcRappel(curr))
-	#
-	#
-	# def getAdsT(self):
-	# 	ads = [[], [], [], []]
-	# 	for count in range(0, len(self.list_applis)):
-	# 		curr = self.list_applis[count].getData()["ads"]
-	# 		ads[0].append(curr[0])
-	# 		ads[1].append(curr[1])
-	# 		ads[2].append(curr[2])
-	# 		ads[3].append(curr[3])
-	# 	return ads
-
-
 	def getAds_Test(self):
 		tempo=application.application() #empty app, for amount of stuff in categories
 		ads=[]
@@ -1306,12 +1222,6 @@ class Model:
 
 
 	def analyse_single(self,folder, linux):
-		#time.sleep(1.0)
-		# excluding=".*billingclient.*\.java"
-		# exclude=re.compile(excluding, re.IGNORECASE)
-		#
-		# moreexclude=".*android.*"
-		# ugh=re.compile(moreexclude,re.IGNORECASE)
 
 		"""
 		analyse a single application
@@ -1331,164 +1241,88 @@ class Model:
 			#save, if aspect is detected, the pathfile, the name of the application and the line that raised the flag
 
 		if filery==True:
-			fileRew=open("TestResultFiles/spec/Filerewarded.txt", "a+", encoding="utf-8")
-			fileCon = open("TestResultFiles/spec/Fileconsummable.txt", "a+", encoding="utf-8")
-			filePerm=open("TestResultFiles/spec/Filepermanent.txt", "a+", encoding="utf-8")
-			fileInterOne=open("TestResultFiles/spec/Fileinterstitial_one.txt", "a+", encoding="utf-8")
-			fileInterTwo=open("TestResultFiles/spec/Fileinterstitial_two.txt", "a+", encoding="utf-8")
-			fileIAP = open("TestResultFiles/spec/Fileiap.txt", "a+", encoding="utf-8")
-			fileLeader=open("TestResultFiles/spec/FileLeader.txt","a+",encoding="utf-8")
-			fileRemoveAds=open("TestResultFiles/spec/FileRemoveAds.txt","a+",encoding="utf-8")
+			#TODO: make name generic
+			fileRew=open(settings.AnalysisFileNames.RewardedAd, "a+", encoding="utf-8")
+			fileCon = open(settings.AnalysisFileNames.ConsummableMicrotransaction, "a+", encoding="utf-8")
+			filePerm=open(settings.AnalysisFileNames.PermanentMicrotransaction, "a+", encoding="utf-8")
+			fileInterOne=open(settings.AnalysisFileNames.IntersitialAds, "a+", encoding="utf-8")
+			fileInterTwo=open(settings.AnalysisFileNames.InterstitialAdsTwo, "a+", encoding="utf-8")
+			fileIAP = open(settings.AnalysisFileNames.InAppPurchase, "a+", encoding="utf-8")
+			fileLeader=open(settings.AnalysisFileNames.Leaderboard,"a+",encoding="utf-8")
+			fileRemoveAds=open(settings.AnalysisFileNames.RemoveAds,"a+",encoding="utf-8")
 
-			fileTestOne=open("TestResultFiles/one/good/fileTestOne.txt", "a+", encoding="utf-8")
-			fileTestTwo=open("TestResultFiles/one/good/fileTestTwo.txt", "a+", encoding="utf-8")
-			fileTestThree=open("TestResultFiles/one/good/fileTestThree.txt", "a+", encoding="utf-8")
-			fileTestFour=open("TestResultFiles/one/good/fileTestFour.txt", "a+", encoding="utf-8")
-			fileTestFive=open("TestResultFiles/one/good/fileTestFive.txt", "a+", encoding="utf-8")
-			fileTestSix=open("TestResultFiles/one/good/fileTestSix.txt", "a+", encoding="utf-8")
-			fileTestSeven=open("TestResultFiles/one/good/fileTestSeven.txt", "a+", encoding="utf-8")
-			fileTestEight=open("TestResultFiles/one/good/fileTestEight.txt", "a+", encoding="utf-8")
-			fileTestOneBad = open("TestResultFiles/one/bad/fileTestOne.txt", "a+", encoding="utf-8")
-			fileTestTwoBad  = open("TestResultFiles/one/bad/fileTestTwo.txt", "a+", encoding="utf-8")
-			fileTestThreeBad  = open("TestResultFiles/one/bad/fileTestThree.txt", "a+", encoding="utf-8")
-			fileTestFourBad  = open("TestResultFiles/one/bad/fileTestFour.txt", "a+", encoding="utf-8")
-			fileTestFiveBad  = open("TestResultFiles/one/bad/fileTestFive.txt", "a+", encoding="utf-8")
-			fileTestSixBad  = open("TestResultFiles/one/bad/fileTestSix.txt", "a+", encoding="utf-8")
-			fileTestSevenBad  = open("TestResultFiles/one/bad/fileTestSeven.txt", "a+", encoding="utf-8")
-			fileTestEightBad  = open("TestResultFiles/one/bad/fileTestEight.txt", "a+", encoding="utf-8")
+			fileTestOne=open(settings.AnalysisFileNames.fileTestOne, "a+", encoding="utf-8")
+			fileTestTwo=open(settings.AnalysisFileNames.fileTestTwo, "a+", encoding="utf-8")
+			fileTestThree=open(settings.AnalysisFileNames.fileTestThree, "a+", encoding="utf-8")
+			fileTestFour=open(settings.AnalysisFileNames.fileTestFour, "a+", encoding="utf-8")
+			fileTestFive=open(settings.AnalysisFileNames.fileTestFive, "a+", encoding="utf-8")
+			fileTestSix=open(settings.AnalysisFileNames.fileTestSix, "a+", encoding="utf-8")
+			fileTestSeven=open(settings.AnalysisFileNames.fileTestSeven, "a+", encoding="utf-8")
+			fileTestEight=open(settings.AnalysisFileNames.fileTestEight, "a+", encoding="utf-8")
+			fileTestOneBad = open(settings.AnalysisFileNames.fileTestOneBad, "a+", encoding="utf-8")
+			fileTestTwoBad  = open(settings.AnalysisFileNames.fileTestTwoBad, "a+", encoding="utf-8")
+			fileTestThreeBad  = open(settings.AnalysisFileNames.fileTestThreeBad, "a+", encoding="utf-8")
+			fileTestFourBad  = open(settings.AnalysisFileNames.fileTestFourBad, "a+", encoding="utf-8")
+			fileTestFiveBad  = open(settings.AnalysisFileNames.fileTestFiveBad, "a+", encoding="utf-8")
+			fileTestSixBad  = open(settings.AnalysisFileNames.fileTestSixBad, "a+", encoding="utf-8")
+			fileTestSevenBad  = open(settings.AnalysisFileNames.fileTestSevenBad, "a+", encoding="utf-8")
+			fileTestEightBad  = open(settings.AnalysisFileNames.fileTestEightBad, "a+", encoding="utf-8")
 
-			fileTestOneb =open("TestResultFiles/two/good/fileTestOne.txt", "a+", encoding="utf-8")
-			fileTestTwob =open("TestResultFiles/two/good/fileTestTwo.txt", "a+", encoding="utf-8")
-			fileTestThreeb =open("TestResultFiles/two/good/fileTestThree.txt", "a+", encoding="utf-8")
-			fileTestFourb =open("TestResultFiles/two/good/fileTestFour.txt", "a+", encoding="utf-8")
-			fileTestFiveb =open("TestResultFiles/two/good/fileTestFive.txt", "a+", encoding="utf-8")
-			fileTestSixb =open("TestResultFiles/two/good/fileTestSix.txt", "a+", encoding="utf-8")
-			fileTestSevenb =open("TestResultFiles/two/good/fileTestSeven.txt", "a+", encoding="utf-8")
-			fileTestEightb =open("TestResultFiles/two/good/fileTestEight.txt", "a+", encoding="utf-8")
-			fileTestOnebBad =open("TestResultFiles/two/bad/fileTestOne.txt", "a+", encoding="utf-8")
-			fileTestTwobBad =open("TestResultFiles/two/bad/fileTestTwo.txt", "a+", encoding="utf-8")
-			fileTestThreebBad =open("TestResultFiles/two/bad/fileTestThree.txt", "a+", encoding="utf-8")
-			fileTestFourbBad =open("TestResultFiles/two/bad/fileTestFour.txt", "a+", encoding="utf-8")
-			fileTestFivebBad =open("TestResultFiles/two/bad/fileTestFive.txt", "a+", encoding="utf-8")
-			fileTestSixbBad =open("TestResultFiles/two/bad/fileTestSix.txt", "a+", encoding="utf-8")
-			fileTestSevenbBad =open("TestResultFiles/two/bad/fileTestSeven.txt", "a+", encoding="utf-8")
-			fileTestEightbBad =open("TestResultFiles/two/bad/fileTestEight.txt", "a+", encoding="utf-8")
+			fileTestOneb =open(settings.AnalysisFileNames.fileTestOneb, "a+", encoding="utf-8")
+			fileTestTwob =open(settings.AnalysisFileNames.fileTestTwob, "a+", encoding="utf-8")
+			fileTestThreeb =open(settings.AnalysisFileNames.fileTestThreeb, "a+", encoding="utf-8")
+			fileTestFourb =open(settings.AnalysisFileNames.fileTestFourb, "a+", encoding="utf-8")
+			fileTestFiveb =open(settings.AnalysisFileNames.fileTestFiveb, "a+", encoding="utf-8")
+			fileTestSixb =open(settings.AnalysisFileNames.fileTestSixb, "a+", encoding="utf-8")
+			fileTestSevenb =open(settings.AnalysisFileNames.fileTestSevenb, "a+", encoding="utf-8")
+			fileTestEightb =open(settings.AnalysisFileNames.fileTestEightb, "a+", encoding="utf-8")
+			fileTestOnebBad =open(settings.AnalysisFileNames.fileTestOnebBad, "a+", encoding="utf-8")
+			fileTestTwobBad =open(settings.AnalysisFileNames.fileTestTwobBad, "a+", encoding="utf-8")
+			fileTestThreebBad =open(settings.AnalysisFileNames.fileTestThreebBad, "a+", encoding="utf-8")
+			fileTestFourbBad =open(settings.AnalysisFileNames.fileTestFourbBad, "a+", encoding="utf-8")
+			fileTestFivebBad =open(settings.AnalysisFileNames.fileTestFivebBad, "a+", encoding="utf-8")
+			fileTestSixbBad =open(settings.AnalysisFileNames.fileTestSixbBad, "a+", encoding="utf-8")
+			fileTestSevenbBad =open(settings.AnalysisFileNames.fileTestSevenbBad, "a+", encoding="utf-8")
+			fileTestEightbBad =open(settings.AnalysisFileNames.fileTestEightbBad, "a+", encoding="utf-8")
 
-			fileTestOnec =open("TestResultFiles/three/good/fileTestOne.txt", "a+", encoding="utf-8")
-			fileTestTwoc =open("TestResultFiles/three/good/fileTestTwo.txt", "a+", encoding="utf-8")
-			fileTestThreec =open("TestResultFiles/three/good/fileTestThree.txt", "a+", encoding="utf-8")
-			fileTestFourc =open("TestResultFiles/three/good/fileTestFour.txt", "a+", encoding="utf-8")
-			fileTestFivec =open("TestResultFiles/three/good/fileTestFive.txt", "a+", encoding="utf-8")
-			fileTestSixc =open("TestResultFiles/three/good/fileTestSix.txt", "a+", encoding="utf-8")
-			fileTestSevenc =open("TestResultFiles/three/good/fileTestSeven.txt", "a+", encoding="utf-8")
-			fileTestEightc =open("TestResultFiles/three/good/fileTestEight.txt", "a+", encoding="utf-8")
-			fileTestOnecBad =open("TestResultFiles/three/bad/fileTestOne.txt", "a+", encoding="utf-8")
-			fileTestTwocBad =open("TestResultFiles/three/bad/fileTestTwo.txt", "a+", encoding="utf-8")
-			fileTestThreecBad =open("TestResultFiles/three/bad/fileTestThree.txt", "a+", encoding="utf-8")
-			fileTestFourcBad =open("TestResultFiles/three/bad/fileTestFour.txt", "a+", encoding="utf-8")
-			fileTestFivecBad =open("TestResultFiles/three/bad/fileTestFive.txt", "a+", encoding="utf-8")
-			fileTestSixcBad =open("TestResultFiles/three/bad/fileTestSix.txt", "a+", encoding="utf-8")
-			fileTestSevencBad =open("TestResultFiles/three/bad/fileTestSeven.txt", "a+", encoding="utf-8")
-			fileTestEightcBad =open("TestResultFiles/three/bad/fileTestEight.txt", "a+", encoding="utf-8")
+			fileTestOnec =open(settings.AnalysisFileNames.fileTestOnec, "a+", encoding="utf-8")
+			fileTestTwoc =open(settings.AnalysisFileNames.fileTestTwoc, "a+", encoding="utf-8")
+			fileTestThreec =open(settings.AnalysisFileNames.fileTestThreec, "a+", encoding="utf-8")
+			fileTestFourc =open(settings.AnalysisFileNames.fileTestFourbc, "a+", encoding="utf-8")
+			fileTestFivec =open(settings.AnalysisFileNames.fileTestFivec, "a+", encoding="utf-8")
+			fileTestSixc =open(settings.AnalysisFileNames.fileTestSixc, "a+", encoding="utf-8")
+			fileTestSevenc =open(settings.AnalysisFileNames.fileTestSevenc, "a+", encoding="utf-8")
+			fileTestEightc =open(settings.AnalysisFileNames.fileTestEightc, "a+", encoding="utf-8")
+			fileTestOnecBad =open(settings.AnalysisFileNames.fileTestOnecBad, "a+", encoding="utf-8")
+			fileTestTwocBad =open(settings.AnalysisFileNames.fileTestTwocBad, "a+", encoding="utf-8")
+			fileTestThreecBad =open(settings.AnalysisFileNames.fileTestThreecBad, "a+", encoding="utf-8")
+			fileTestFourcBad =open(settings.AnalysisFileNames.fileTestFourcBad, "a+", encoding="utf-8")
+			fileTestFivecBad =open(settings.AnalysisFileNames.fileTestFivecBad, "a+", encoding="utf-8")
+			fileTestSixcBad =open(settings.AnalysisFileNames.fileTestSixcBad, "a+", encoding="utf-8")
+			fileTestSevencBad =open(settings.AnalysisFileNames.fileTestSevencBad, "a+", encoding="utf-8")
+			fileTestEightcBad =open(settings.AnalysisFileNames.fileTestEightcBad, "a+", encoding="utf-8")
 
-		if(jadx): #set the relevant file paths
+		if(jadx): #set the relevant file paths for apps decompiled with Jadx
 			if (linux):
-				manExtension = "/resources/AndroidManifest.xml"
-				decExtension = "/sources/com"
-				#decExtension = "/comStuff"
-				unpackExtension = "/resources"
-			else:
-				manExtension = "\\resources\\AndroidManifest.xml"
-				#decExtension = "\\sources"
-				decExtension = "\\classes"
-				unpackExtension = "\\resources"
+				manExtension = settings.JadxLocationInfo.Linux.manifest
+				decExtension = settings.JadxLocationInfo.Linux.sourceCode
+				unpackExtension = settings.JadxLocationInfo.Linux.Resources
+			else: #If ran from Windows
+				manExtension = settings.JadxLocationInfo.Windows.manifest
+				decExtension = settings.JadxLocationInfo.Windows.sourceCode
+				unpackExtension = settings.JadxLocationInfo.Windows.Resources
 		else:
 			if(linux):
-				manExtension="/unpacked/AndroidManifest.xml"
-				decExtension="/merged"
-				unpackExtension="/unpacked"
+				manExtension= settings.DexLocationInfo.Linux.manifest
+				decExtension=settings.DexLocationInfo.Linux.decExtension
+				unpackExtension=settings.DexLocationInfo.Linux.unpackExtension
 			else:
-				manExtension="\\unpacked\\AndroidManifest.xml"
-				decExtension = "\\decompiled"
-				unpackExtension = "\\unpacked"
-
-		#old patterns, ignore
-
-		#consummablePattern = re.compile("purchase_history", re.IGNORECASE)
-		#consummablePattern = re.compile("utility22", re.IGNORECASE)
-		# offerwall_stuff=[]
-		# for a in offerwall_strigns:
-		# 	offerwall_stuff.append(re.compile(a))
-		# consummablePattern = re.compile("com_facebook_login_button_transparency", re.IGNORECASE)
-		#
-		# permanentPattern=re.compile("owned")
-		# #permanentPattern=re.compile("startup")
-		#
-		# subPattern = re.compile("isAutoRenewing")
-		#
-		# #rewardedPattern = re.compile("OnUserEarnedRewardListener")
-		# rewardedPattern = re.compile("onuserearnedrewardlistener")
-		# #rewardedPattern = re.compile("label1044")
-		#
-		# #rewardedPattern = re.compile("EarnedRewar. *")
-		# #InterPattern = re.compile("InterstitialAd")
-		#
-		# InterPattern = re.compile("unityads")
-		# #InterPattern = re.compile("image_provider_uris")
-		# #offerwallPattern = re.compile("offerwall")
-		# #offerwallPattern = re.compile("(airplay\.startsmartwallad|airplay\.startappwall|ironsource\.showofferwall|ironsource\.setofferwalllistener|showofferswall|showofferwalldialog|adtype\.wall|openintegralwall|recommendwallsdk|showappoffers|showgameoffers|adwall|showappoffers|showappoffernoscore|openadwall|showkuguosprite|appdrivermanager\(\))")
-		# #offerwallPattern = re.compile("origins") #for interstitial
-		#
-		#
-		# nativeAdsPattern = re.compile("AdSize\.BANNER")
-		# nativeAdsPattern2 = re.compile("Adsize\.LARGE_BANNER")
-		# nativeAdsPattern3= re.compile("AdSize")
-		#
-		# pushNotificationPattern = re.compile("android.permission.POST_NOTIFICATIONS")
-		# #
-		#
-		# leaderboardPattern = re.compile("getLeaderboardsClient")
-
-		#test_one = re.compile("u0001ji", re.IGNORECASE)
-		#test_two = re.compile("newinstance3", re.IGNORECASE)
-		#test_three = re.compile("newinstance4", re.IGNORECASE)
-		#test_four = re.compile("tagnumber", re.IGNORECASE)
-		#test_five = re.compile("34866", re.IGNORECASE)
-		#test_six = re.compile("34867", re.IGNORECASE)
-		#test_seven = re.compile("httpresponse22",re.IGNORECASE)
-		#test_eight = re.compile("androidcontext",re.IGNORECASE)
-
-		# test_one = re.compile(test1, re.IGNORECASE)
-		# test_two = re.compile(test2, re.IGNORECASE)
-		# test_three = re.compile(test3, re.IGNORECASE)
-		# test_four = re.compile(test4, re.IGNORECASE)
-		# test_five = re.compile(test5, re.IGNORECASE)
-		# test_six = re.compile(test6, re.IGNORECASE)
-		# test_seven = re.compile(test7,re.IGNORECASE)
-		# test_eight = re.compile(test8,re.IGNORECASE)
-		# test_nine = re.compile(test9, re.IGNORECASE)
-		# test_ten = re.compile(test10, re.IGNORECASE)
-		# test_eleven = re.compile(test11, re.IGNORECASE)
-		# test_twelve = re.compile(test12, re.IGNORECASE)
-		# test_thirteen = re.compile(test13, re.IGNORECASE)
-		# test_fourteen = re.compile(test14, re.IGNORECASE)
-		# test_fifteen = re.compile(test15,re.IGNORECASE)
-		# test_sixteen = re.compile(test16,re.IGNORECASE)
-		# test_seventeen = re.compile(test17, re.IGNORECASE)
-		# test_eigteen = re.compile(test18, re.IGNORECASE)
-		# test_nineteen = re.compile(test19, re.IGNORECASE)
-		# test_twenty = re.compile(test20, re.IGNORECASE)
-		# test_twentyone = re.compile(test21, re.IGNORECASE)
-		# test_twentytwo = re.compile(test22, re.IGNORECASE)
-		# test_twentrythree = re.compile(test23,re.IGNORECASE)
-		# test_twentyfour = re.compile(test24,re.IGNORECASE)
-
+				manExtension=settings.DexLocationInfo.Windows.manifest
+				decExtension = settings.DexLocationInfo.Windows.decExtension
+				unpackExtension = settings.DexLocationInfo.Windows.unpackExtension
 
 		# get app ID
-		#manifest = open(folder + "\\unpacked\\AndroidManifest.xml")
-		#print(folder+manExtension)
-		#manifest = open(folder + manExtension, encoding='utf8')
-		#print((folder+manExtension))
+		#TODO: check
 		if(os.path.exists((folder+manExtension))):
 		#try:
 			manifest = open(folder + manExtension,encoding='utf8')
@@ -1496,6 +1330,7 @@ class Model:
 			position_first = man.find("package=\"") + 9
 			position_last = man.find("\"", position_first)
 			result.id = man[position_first:position_last]
+			#TODO: check this thing
 			main = "../pattern_finder_code/subscription/"
 			included = open((main + "include.txt"), "a", encoding="utf-8")
 			excluded = open((main + "exclude.txt"), "a", encoding="utf-8")
@@ -1520,19 +1355,16 @@ class Model:
 		#try:
 			#print(result.id)	#get app id
 			if(len(result.id)>1):
-				a=0
-				#GetStoreInfo(result)
+				GetStoreInfo(result)
 		else:
-			print("foldery"+(folder + manExtension))
 			print(result.id,"ID couldn't be retrieved")
 
 		FCM_pos=False
 		not_pos=False
 		if(os.path.exists(folder+manExtension)):
+			#TODO: deal with this. remove?
 			with open(folder+manExtension,encoding="cp437") as manFile:
-				# #look for push notification
 				man = manFile.read()
-				# print(result.id,result.Title)
 				if notif_m in man:
 					not_pos=True
 				elif (notif_1 in man) or (notif_2 in man) or(notif_3 in man) or (notif_4 in man):
@@ -1555,393 +1387,31 @@ class Model:
 			manifest.close()
 
 		other = Model.getOtherApp(self, result)
-		#filing=filery
 		filing=False
+		#TODO: fix
 		if other is not None:
-			checkTest1 = (other.push_notification)  # or other.consummableIAP)
-			checkTest2=(other.interstitialAds)# or other.consummableIAP)
-			checkTest3=(other.subIAP)# or other.consummableIAP)
+			checkTest1 = (other.push_notification)
+			checkTest2=(other.interstitialAds)
+			checkTest3=(other.subIAP)
 		else:
 			filing=False
-		# analyse files
+
 		for (root, dirs, files) in os.walk((folder + decExtension), topdown=True):
 		#for (root, dirs, files) in os.walk((folder + "/comStuff"), topdown=True):
-		#if(False):
-			#files=[]
-		#for (root, dirs, files) in os.walk((folder + decExtension), topdown=True):
 			for filer in files:
-				#print(dirs)
-				#filing=filery
-				if(linux):
+				if(linux): #linux environment
 					checking = root + "/" + filer
 					checking2=checking.lower()
 				else:
 					checking = root + "\\" + filer
 				#if(filer=='strings.xml'):
+				#TODO: make exclusion generic (in otherfile?)
 				if(filer.endswith('.java')):# and not ("google" in checking2) and not("applovin" in checking2) and not ("ironsource" in checking2) and not ("vungle" in checking2) and not ("pangle" in checking2) and not ("ads" in checking2)):
-				#if(filer=='R.java'):
-				#if(filer.endswith('.txt')):
-				#if(False):
 				#mustcheck=exclude.search(checking)
 				#alsocheck=ugh.search(checking)
 
 				#if(True):# and (not mustcheck)):# and (not alsocheck)):
-					#print(filer)
 					file_one = open(checking, encoding="cp437")
-					#lines=file_one.readlines()
-					#quicky=file_one.read()
-					#context_one=file_one.readlines()
-					# # abc=file_one.read()
-					# # #content= extract_code_block(abc)
-					# #sku_types=defaultdict(set)
-					# #sku_usage=defaultdict(list)
-					# # for match in sku_pattern.finditer(file_one):
-					# # 	sku=match.group(1)
-					#
-					# if subs_type_pattern_sku.search(quicky):
-					# 	result.subIAP=True
-					# if consume_pattern_sku.search(quicky):
-					# 	result.consummableIAP=True
-					# if persist_pattern_sku.search(quicky):
-					# 	result.permanentIAP=True
-
-					# line=file_one.read()
-					# #for i, line in enumerate(context_one):
-					# 	# for i,line in enumerate(file_one):
-					# 	# print(line)
-					# 	# for line in content:
-					# 	# print("===============")
-					# 	# print(line)
-					# 	# print("===============")
-					# 	# line = line.lower()
-					# 	# line.strip()
-					# 	# if(True):
-					#
-					#	#context = getContext(i, context_one)
-					# if not (result.consummableIAP):  # and (not "api" in checking) and (not "google" in checking) and (not "IInAppBillingService" in checking)):
-					# 	if consummablePattern.search(line):
-					# 		result.consummableIAP = True
-					#
-					# if not result.subIAP:
-					# 	# if True:
-					# 	if subPattern.search(line):
-					# 		#	fileIAP.write(result.Title+"=(subscription)="+line+" in" +checking+"\n")
-					# 		result.subIAP = True
-					#
-					# if not result.permanentIAP:
-					# 	if permanentPattern.search(line):
-					# 		# print(game,"=",line,"in ",checking)
-					# 		#	filePerm.write(result.Title+ "=(permanent)="+ line+ " in "+ checking + "\n")
-					# 		result.permanentIAP = True
-					#
-					#
-					# if not (result.rewardedAds):
-					# 	if rewardedPattern.search(line):
-					# 		#	fileRew.write(result.Title+"=(rewarded)="+line+" in "+checking+"\n")
-					# 		result.rewardedAds = True
-					#
-					#
-					# if not result.interstitialAds:
-					# 	if InterPattern.search(line):
-					# 		result.interstitialAds = True
-					#
-					# if not result.removeAds:
-					# 	if removeAdPattern.search(line):
-					# 		result.removeAds=True
-					#
-					# # if(False):
-					# if not result.offerwall:
-					# 	if a.search(line):
-					# 		result.offerwall = True
-					#
-					# # if(False):
-					# if not result.nativeAds:
-					# 	if nativeAdsPattern.search(line) or nativeAdsPattern3.search(line):
-					# 		# fileADS.write(result.Title+ "=(native)="+ line+ " in "+ checking + "\n")
-					# 		result.nativeAds = True
-					#
-					#
-					# # if(False):
-					# if not result.leaderboard:
-					# 	if leaderboardPattern.search(line):
-					# 		result.leaderboard = True
-					#
-					# # ####################################
-					# # if True:
-					# if not result.test1:
-					# 	if test_one.search(line):
-					# 		result.test1 = True
-					#
-					#
-					# # if True:
-					# if not result.test2:
-					# 	if test_two.search(line):
-					# 		result.test2 = True
-					#
-					#
-					# # if True:
-					# if not result.test3:
-					# 	if test_three.search(line):
-					# 		result.test3 = True
-					#
-					#
-					# # if True:
-					# if not result.test4:
-					# 	if test_four.search(line):
-					# 		result.test4 = True
-					#
-					# # if True:
-					# if not result.test5:
-					# 	if test_five.search(line):
-					# 		result.test5 = True
-					#
-					# # if True:
-					# if not result.test6:
-					# 	if test_six.search(line):
-					# 		result.test6 = True
-					#
-					# # if True:
-					# if not result.test7:
-					# 	if test_seven.search(line):
-					# 		result.test7 = True
-					#
-					# # if True:
-					# if not result.test8:
-					# 	if test_eight.search(line):
-					# 		result.test8 = True
-					#
-					# if True:
-					# if not result.test9:
-					# 	if test_nine.search(line):
-					# 		result.test9 = True
-					#
-					# # if True:
-					# if not result.test10:
-					# 	if test_ten.search(line):
-					# 		result.test10 = True
-					#
-					# # if True:
-					# if not result.test11:
-					# 	if test_eleven.search(line):
-					# 		result.test11 = True
-					#
-					# # if True:
-					# if not result.test12:
-					# 	if test_twelve.search(line):
-					# 		result.test12 = True
-					#
-					# # if True:
-					# if not result.test13:
-					# 	if test_thirteen.search(line):
-					# 		result.test13 = True
-					#
-					# # if True:
-					# if not result.test14:
-					# 	if test_fourteen.search(line):
-					# 		result.test14 = True
-					#
-					# # if True:
-					# if not result.test15:
-					# 	if test_fifteen.search(line):
-					# 		result.test15 = True
-					#
-					# # if True:
-					# if not result.test16:
-					# 	if test_sixteen.search(line):
-					# 		result.test16 = True
-					#
-					# # if True:
-					# if not result.test17:
-					# 	if test_seventeen.search(line):
-					# 		# fileTestOnec.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test17 = True
-					#
-					# # if True:
-					# if not result.test18:
-					# 	if test_eigteen.search(line):
-					# 		# fileTestTwoc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test18 = True
-					#
-					# # if True:
-					# if not result.test19:
-					# 	if test_nineteen.search(line):
-					# 		# fileTestThreec.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test19 = True
-					#
-					# # if True:
-					# if not result.test20:
-					# 	if test_twenty.search(line):
-					# 		# fileTestFourc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test20 = True
-					#
-					# # if True:
-					# if not result.test21:
-					# 	if test_twentyone.search(line):
-					# 		# fileTestFivec.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test21 = True
-					#
-					# # if True:
-					# if not result.test22:
-					# 	if test_twentytwo.search(line):
-					# 		# fileTestSixc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test22 = True
-					#
-					# # if True:
-					# if not result.test23:
-					# 	if test_twentrythree.search(line):
-					# 		# fileTestSevenc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test23 = True
-					#
-					# # if True:
-					# if not result.test24:
-					# 	if test_twentyfour.search(line):
-					# 		# fileTestEightc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-					# 		result.test24 = True
-					#
-					# file_one.close()
-#######################
-					# for i,line in enumerate(context_one):
-					# #for i,line in enumerate(file_one):
-					# 	#print(line)
-					# #for line in content:
-					# 	# print("===============")
-					# 	# print(line)
-					# 	# print("===============")
-					# 	line=line.lower()
-					# 	line.strip()
-					# 	#if(True):
-					#
-					# 	context = getContext(i, context_one)
-					# other = Model.getOtherApp(self, result)
-					# checkTest1=(other.subIAP)# or other.consummableIAP)
-					# # checkTest2=(other.subIAP)# or other.consummableIAP)
-					# # checkTest3=(other.subIAP)# or other.consummableIAP)
-# # 						if not (result.consummableIAP):# and (not "api" in checking) and (not "google" in checking) and (not "IInAppBillingService" in checking)):
-# # 							if consummablePattern.search(line):
-# # 								result.consummableIAP = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# # 									if (other.consummableIAP == True):
-# # 										fileCon.write(
-# # 											result.Title + "=(good consummableIAP)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										fileCon.write(
-# # 											result.Title + "=(bad consummableIAP)=" + line + " in " + checking + "\n")
-# #
-# #
-# # 						if not result.subIAP:
-# # 						#if True:
-# # 							if subPattern.search(line):
-# # 							#	fileIAP.write(result.Title+"=(subscription)="+line+" in" +checking+"\n")
-# # 								result.subIAP = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# #
-# # 									#print("yes!")
-# # 									if (other.subIAP == True):
-# # 										fileIAP.write(
-# # 											result.Title + "=(good subIAP)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										fileIAP.write(
-# # 											result.Title + "=(bad subIAP)=" + line + " in " + checking + "\n")
-# #
-# # 						if not result.permanentIAP:
-# # 							if permanentPattern.search(line):
-# # 								# print(game,"=",line,"in ",checking)
-# # 							#	filePerm.write(result.Title+ "=(permanent)="+ line+ " in "+ checking + "\n")
-# # 								result.permanentIAP = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# # 									if (other.permanentIAP == True):
-# # 										filePerm.write(
-# # 											result.Title + "=(good permanentIAP)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										filePerm.write(
-# # 											result.Title + "=(bad permanentIAP)=" + line + " in " + checking + "\n")
-# #
-# # 						if not (result.rewardedAds):
-# # 							if rewardedPattern.search(line):
-# # 							#	fileRew.write(result.Title+"=(rewarded)="+line+" in "+checking+"\n")
-# # 								result.rewardedAds = True
-# # 							if (filing == True):
-# # 								other = Model.getOtherApp(self, result)
-# # 								if (other.rewardedAds == True):
-# # 									fileRew.write(
-# # 										result.Title + "=(good rewardedAds)=" + line + " in " + checking + "\n")
-# # 								else:
-# # 									fileRew.write(
-# # 										result.Title + "=(bad rewardedAds)=" + line + " in " + checking + "\n")
-# #
-# # 						if not result.interstitialAds:
-# # 							if InterPattern.search(line):
-# # 								result.interstitialAds = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# # 									if (other.interstitialAds == True):
-# # 										fileInterOne.write(
-# # 											result.Title + "=(good interstitialAds)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										fileInterOne.write(
-# # 											result.Title + "=(bad interstitialAds)=" + line + " in " + checking + "\n")
-# #
-# # 						if not result.removeAds:
-# # 							if removeAdPattern.search(line):
-# # 								result.removeAds = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# # 									if (other.removeAds == True):
-# # 										fileRemoveAds.write(
-# # 											result.Title + "=(good removeAds)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										fileRemoveAds.write(
-# # 											result.Title + "=(bad removeAds)=" + line + " in " + checking + "\n")
-# #
-# # 						#if(False):
-# # 						if not result.offerwall:
-# # 							for a in offerwall_stuff:
-# # 								#print(str(a))
-# # 								if a.search(line):
-# # 									result.offerwall = True
-# # 									break
-# # 							#if offerwallPattern.search(line):
-# # 							#	fileInterTwo.write(result.Title+ "=(offerwall)="+ line+ " in "+ checking + "\n")
-# # 								result.offerwall = True
-# #
-# # 						#if(False):
-# # 						if not result.nativeAds:
-# # 							if nativeAdsPattern.search(line) or nativeAdsPattern3.search(line):
-# # 								#fileADS.write(result.Title+ "=(native)="+ line+ " in "+ checking + "\n")
-# # 								result.nativeAds = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# # 									if (other.nativeAds == True):
-# # 										fileTestOne.write(
-# # 											result.Title + "=(good nativeAds)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										fileTestOne.write(
-# # 											result.Title + "=(bad nativeAds)=" + line + " in " + checking + "\n")
-# #
-# # 						#if(False):
-# # 						if not result.leaderboard:
-# # 							if leaderboardPattern.search(line):
-# # 								result.leaderboard = True
-# # 								if (filing == True):
-# # 									other = Model.getOtherApp(self, result)
-# # 									if (other.leaderboard == True):
-# # 										fileTestOne.write(
-# # 											result.Title + "=(good leaderboard)=" + line + " in " + checking + "\n")
-# # 									else:
-# # 										fileTestOne.write(
-# # 											result.Title + "=(bad leaderboard)=" + line + " in " + checking + "\n")
-# # 								fileLeader.write(result.Title + "=(leader)=" + line + " in " + checking + "\n")
-# # # ####################################
-# 						#if True:
-# 					#if notification_perm:
-# 					#if True:
-# 						#TODO: fix this and redo the test >.>
-# 						#if True:
-# 					#if not filer=="GoogleApiAvailability.java":
-					#if True:
 					line=file_one.read()
 					#lines=file_one.readlines()
 					#for line in lines:
@@ -1952,6 +1422,7 @@ class Model:
 						# 		line = definition
 						# else:
 						# 	continue
+					#TODO: check this
 					if (not result.test1) or filery:
 						if test_one.search(line):
 							result.test1 = True
@@ -2251,7 +1722,6 @@ class Model:
 				#if(round(file_done/file_count,1)%0.1==0):
 				#	print("go!")
 
-		#print("PRE test")
 		if filery==True:
 			fileRew.close()
 			fileCon.close()
@@ -2260,14 +1730,14 @@ class Model:
 			fileInterTwo.close()
 			fileIAP.close()
 
-			# fileTestOne.write("\n")
-			# fileTestTwo.write("\n")
-			# fileTestThree.write("\n")
-			# fileTestFour.write("\n")
-			# fileTestFive.write("\n")
-			# fileTestSix.write("\n")
-			# fileTestSeven.write("\n")
-			# fileTestEight.write("\n")
+			fileTestOne.write("\n")
+			fileTestTwo.write("\n")
+			fileTestThree.write("\n")
+			fileTestFour.write("\n")
+			fileTestFive.write("\n")
+			fileTestSix.write("\n")
+			fileTestSeven.write("\n")
+			fileTestEight.write("\n")
 
 			fileTestOne.close()
 			fileTestTwo.close()
@@ -2286,14 +1756,14 @@ class Model:
 			fileTestSevenBad.close()
 			fileTestEightBad.close()
 
-			# fileTestOneb.write("\n")
-			# fileTestTwob.write("\n")
-			# fileTestThreeb.write("\n")
-			# fileTestFourb.write("\n")
-			# fileTestFiveb.write("\n")
-			# fileTestSixb.write("\n")
-			# fileTestSevenb.write("\n")
-			# fileTestEightb.write("\n")
+			fileTestOneb.write("\n")
+			fileTestTwob.write("\n")
+			fileTestThreeb.write("\n")
+			fileTestFourb.write("\n")
+			fileTestFiveb.write("\n")
+			fileTestSixb.write("\n")
+			fileTestSevenb.write("\n")
+			fileTestEightb.write("\n")
 
 			fileTestOneb.close()
 			fileTestTwob.close()
@@ -2312,14 +1782,14 @@ class Model:
 			fileTestSevenbBad.close()
 			fileTestEightbBad.close()
 
-			# fileTestOnec.write("\n")
-			# fileTestTwoc.write("\n")
-			# fileTestThreec.write("\n")
-			# fileTestFourc.write("\n")
-			# fileTestFivec.write("\n")
-			# fileTestSixc.write("\n")
-			# fileTestSevenc.write("\n")
-			# fileTestEightc.write("\n")
+			fileTestOnec.write("\n")
+			fileTestTwoc.write("\n")
+			fileTestThreec.write("\n")
+			fileTestFourc.write("\n")
+			fileTestFivec.write("\n")
+			fileTestSixc.write("\n")
+			fileTestSevenc.write("\n")
+			fileTestEightc.write("\n")
 
 			fileTestOnec.close()
 			fileTestTwoc.close()
@@ -2339,97 +1809,6 @@ class Model:
 			fileTestEightcBad.close()
 
 		return result
-
-	#analyse single app with androguard
-	# deprecated, probably doesn't work anymore
-	# def analyse_single_androguard(Apk_file,linux):
-	# 	global mode
-	# 	mode = "androguard"
-	# 	outFile = open("flagged.txt","w",encoding="utf-8")
-	# 	result = application.application()
-	# 	#result.name = "com.zplay.willhero"
-	# 	result.name=Apk_file
-	# 	GetStoreInfo(result)
-	# 	print("start",result.name)
-	# 	a, d, dx = test(Apk_file)
-	# 	print("=========================")
-	# 	result.id=a.get_package()
-	# 	GetStoreInfo(result)
-	#
-	# 	fileIAP=open("androiap.txt","a",encoding="utf-8")
-	# 	#fileADS=open("androads.txt","a",encoding="utf-8")
-	#
-	# 	#testing=open("androtest.txt","a",encoding="utf-8")
-	# 	#testing.write("yes!")
-	# 	#testing.close()
-	#
-	# 	consummablePattern = ".*onsumePurchas.*"
-	# 	earnedPattern=".*EarnedRewar.*"
-	# 	#interstitialPattern=".*nterstitialA.*"
-	# 	subscribePattern=".*ubscriptio.*"
-	# 	subscribePattern=".*sAutoRenewin.*"
-	# 	interstitialPattern=".*nAdShowedFullScreenConten.*"
-	# 	#interstitialPattern = "OnAdShowedFullScreenContent"
-	# 	offerwallPattern=".*offerwal.*"
-	# 	permanentIAP="getPurchaseState"
-	# 	nativeAdPattern=".*annerA.*"
-	# 	nativeAdPattern="AdSize"
-	# 	notificationPattern="createNotificationChannel"
-	#
-	# 	# for meth in dx.find_methods(methodname=notificationPattern):
-	# 	# 	result.push_notification=True
-	# 	# 	fileIAP.write(result.Title + "~~(consummable)~~" + meth.get_method().name + " ~~class~~" + meth.class_name + "\n")
-	# 	# 	break
-	#
-	# 	#if(dx.find_methods(methodname=consummablePattern)):
-	# 	for meth in dx.find_methods(methodname=consummablePattern):
-	# 		result.consummableIAP = True
-	# 	#	print("consu")
-	# 	#	fileIAP.write(result.Title + "~~(consummable)~~" + meth.get_method().name +" ~~class~~"+meth.class_name+"\n")
-	# 		break
-	#
-	# 	for meth in dx.find_methods(methodname=nativeAdPattern):
-	# 	#	print("native")
-	# 		result.nativeAds = True
-	# 	#	fileADS.write(result.Title + "~~(native)~~" + meth.get_method().name+" ~~class~~"+ meth.class_name+"\n")
-	# 		break
-	#
-	# 	for meth in dx.find_methods(methodname=earnedPattern):
-	# 		#print("earned")
-	# 	#	fileADS.write(result.Title + "~~(rewarded)~~" + meth.get_method().name+" ~~class~~"+ meth.class_name+"\n")
-	# 		result.rewardedAds=True
-	# 		break
-	#
-	# 	for meth in dx.find_methods(methodname=interstitialPattern):
-	# 		#print("inter")
-	# 		result.interstitialAds=True
-	# 		#fileADS.write(result.Title + "~~(interstitial)~~" + meth.get_method().name+" ~~class~~"+ meth.class_name+"\n")
-	# 		break
-	#
-	# 	for meth in dx.find_methods(methodname=subscribePattern):
-	# 	#	print("sub")
-	# 		result.subIAP=True
-	# 	#	fileIAP.write(result.Title + "~~(subscribe)~~" + meth.get_method().name+" ~~class~~"+ meth.class_name+"\n")
-	# 		#print("detected")
-	# 		break
-	#
-	# 	for meth in dx.find_methods(methodname=offerwallPattern):
-	# 	#	print("offer")
-	# 		result.offerwall=True
-	# 	#fileADS.write(result.Title + "~~(offerwall)~~" + meth.get_method().name+" ~~class~~"+ meth.class_name+"\n")
-	# 		break
-	#
-	# 	for meth in dx.find_methods(methodname=permanentIAP):
-	# 		#print("perm")
-	# 		result.permanentIAP=True
-	# 	#	fileIAP.write(result.Title + "~~(permanent)~~" + meth.get_method().name+" ~~class~~"+ meth.class_name+"\n")
-	# 		break
-	# 	#fileIAP.write(result.Title + "=ugh=" + meth + " class=" + meth.class_name)
-	# 	#fileADS.close()
-	# 	#fileIAP.close()
-	# 	print("end", result.name)
-	# 	return result
-
 
 
 	def analyse_all(self,folder):
@@ -2461,17 +1840,19 @@ class Model:
 				decExtension = "/decompiled"
 		else:
 			if(jadx):
-				decExtension = "\\sources"
+				#decExtension = "\\sources"
 				decExtension = "\\classes"
 			else:
 				decExtension = "\\decompiled"
 		global file_count
 		for dirs in os.listdir(folder):
+			#TODO: better names
 			for (heh, hoh, files) in os.walk((folder + dirs + decExtension), topdown=True):
 				file_count = file_count + len(files)
 		print("counting done",file_count)
 
 		ts=time.time()
+		#TODO: better names
 		with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
 			for gFolder in os.listdir(folder):
 				path=folder+gFolder
@@ -2492,11 +1873,9 @@ class Model:
 		results are written in the "separated" folder
 		:return: nothing
 		"""
-		print("separate")
 		reals_three = Truths_final.Truth_final()
-		#reals_three.loadTruth_final("datasets/donne_vrai_phase_finC_bak.xlsx")
+		#TODO: make names generic and better
 		reals_three.loadTruth_final("datasets/donne_vrai_phase_fin_whatC.xlsx")
-		#reals_three.loadTruth_final("/donne_vrai_phase_fin_whatC.xlsx")
 		final_Truth = reals_three.getTruths_final()
 		a=0
 		delme=open("separated/delme.txt","a",encoding="utf-8")
@@ -2508,18 +1887,13 @@ class Model:
 		main="../pattern_finder_code/notification2/"
 		included = open((main+"include.txt"), "w", encoding="utf-8")
 		excluded = open((main+"exclude.txt"), "w", encoding="utf-8")
-		#included = open("separated/include.txt","w",encoding="utf-8")
-		#excluded = open("separated/exclude.txt","w",encoding="utf-8")
 		for dirs in final_Truth:
 			app=final_Truth[dirs]
 			if(dirs in self.translation_name_to_id):
 				app.id=self.translation_name_to_id[dirs]
 				print(app.id+","+str(app.version))
-			#else:
-			#	app.id=("unknown"+str(a))
 			if(app.id in gah):
 				if (app.subIAP):
-					print("should write")
 					included.write(app.id + "\n")
 				else:
 					excluded.write(app.id + "\n")
@@ -2528,88 +1902,3 @@ class Model:
 		included.close()
 		excluded.close()
 		print("number treated=",a)
-
-	#deprecated
-	def separate_ori(self,folder,linux):
-		if (jadx):
-			if (linux):
-				manExtension = "/resources/AndroidManifest.xml"
-			else:
-				manExtension = "\\resources\\AndroidManifest.xml"
-		else:
-			if (linux):
-				manExtension = "/unpacked/AndroidManifest.xml"
-			else:
-				manExtension = "\\unpacked\\AndroidManifest.xml"
-		a=0
-		delme=open("separated/delme.txt","a",encoding="utf-8")
-		included = open("separated/include.txt","a",encoding="utf-8")
-		excluded = open("separated/exclude.txt","a",encoding="utf-8")
-		for dirs in os.listdir(folder):
-			exist=False
-			app = application.application()
-			app.name=folder
-			path=folder+dirs
-			#print(dirs)
-			manifest = open(path + manExtension,encoding="cp437")
-			man = manifest.read()
-			position_first = man.find("package=\"") + 9
-			position_last = man.find("\"", position_first)
-			manifest.close()
-			app.id = man[position_first:position_last]
-			#print("\n",app.id,"is being treated(",a,")",end=' ')
-			GetStoreInfo(app)
-			if (app.Title in self.list_Truths):
-				#print(app.Title,"supposed to exist(",a,")")
-				exist = True
-			elif (app.id in self.translation):
-				#print("in translation")
-				app.Title = self.translation[app.id]
-				if (app.Title in self.list_Truths):
-					#print(app.Title,"was translated(",a,")")
-					exist=True
-				else:
-					print(app.Title,"was never found :(  (",a,")")
-
-			if(exist):
-				print(app.Title,"exist!")
-				res = self.list_Truths[app.Title]
-				inf=app.id+","+str(res.version)+"\n"
-				delme.write(inf)
-
-				if(res.removeAds):
-					included.write(dirs+"\n")
-					#included.write(app.Title + "\n")
-				else:
-					excluded.write(dirs+"\n")
-					#excluded.write(app.Title + "\n")
-
-			else:
-				#a=0
-				print(app.Title,"doesn't exist, somehow")
-			a=a+1
-			exist=False
-		delme.close()
-		included.close()
-		excluded.close()
-		print("number treated=",a)
-
-
-	#deprecated
-	@loguru_disable("androguard")
-	def analyse_allTAndro(self, folder, linux):
-	#def analyse_allT(self, folder, linux,truth):
-		#reals = Truths.Truth()
-		#list_Truths = reals.getTruths()
-		tasks=[]
-
-		with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-			for gFolder in os.listdir(folder):
-				#print(gFolder)
-				path=folder+gFolder
-				#tasks.append(executor.submit(checkOneMT,gFolder))
-				tasks.append(executor.submit(Model.analyse_single_androguard, path,linux))
-			for future in as_completed(tasks):
-				#print("done")
-				self.list_applis.append(future.result())
-				#print(self.listfuture.result())

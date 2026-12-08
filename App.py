@@ -56,10 +56,10 @@ class App_linux():
 		# view.set_controller(controller)
 
 if __name__ == '__main__':
-	# app=App_linux()
-	# folder="../final_apps_decomp_deobf/"
-	# app.controller.analyse_cli(folder)
 
+	# TODO: delete app=App_linux()
+	#TODO: delete folder="../final_apps_decomp_deobf/"
+	# TODO: delete app.controller.analyse_cli(folder)
 	app = App()
 	app.mainloop()
 

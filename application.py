@@ -24,8 +24,8 @@ class application:
 
 		self.id = ""
 		self.name = ""
-		self.consummableIAP = False##
-		self.permanentIAP = False##
+		self.consummableIAP = False
+		self.permanentIAP = False
 		self.subIAP = False
 
 		self.rewardedAds = False
@@ -75,7 +75,7 @@ class application:
 		self.test23=False
 		self.test24=False
 
-		#TrueN,TrueP,FalseN,FalseP
+		#TrueNegative,TruePositive,FalseNegative,FalsePositive
 		self.CompIAP=[0,0,0,0]
 		self.CompAds=[0,0,0,0]
 		self.CompStructure=[0,0,0,0]
@@ -125,25 +125,28 @@ class application:
 
 		TestSelf=DataSelf["test"]
 		#TestOther=DataOther["test"]
-		#TestOther=bool(DataOther["structure"][1])
-		TestOther = bool(DataOther["ads"][2])# | bool(DataOther["IAP"][1])
+		TestOther = bool(DataOther["ads"][2]) # work-around, will only compare with interstial ads,
 
 		test2Self=DataSelf["test2"]
-		Test2Other=bool(DataOther["ads"][1])# | bool(DataOther["IAP"][1])
+		Test2Other=bool(DataOther["ads"][1]) #work-around, will only compare with rewarded ads
 
 		test3Self=DataSelf["test3"]
-		Test3Other = bool(DataOther["structure"][1])# | bool(DataOther["IAP"][1])
+		Test3Other = bool(DataOther["structure"][1]) #work-around, will only compare with push notifications
 
 
 		comparison={
 			#"ads":[not (bool(self.rewardedAds)^bool(otherApp.rewardedAds)),not (bool(self.interstitialAds)^bool(otherApp.interstitialAds)),not (bool(self.offerwall)^bool(otherApp.offerwall))],
 			"ads": [not (bool(adsSelf[1]) ^ bool(adsOther[1])),not (bool(adsSelf[2]) ^ bool(adsOther[2])),not (bool(adsSelf[3]) ^ bool(adsOther[3])), not (bool(adsSelf[4]) ^ bool(adsOther[4]))],
+
 			#"IAP":[not (bool(self.consummableIAP)^bool(otherApp.consummableIAP)),not (bool(self.permanentIAP)^bool(otherApp.permanentIAP)),not (bool(self.subIAP)^bool(otherApp.subIAP))],
 			"IAP":[not bool(IAPSelf[1] ^ bool(IAPOther[1])), not (bool(IAPSelf[2]) ^ bool(IAPOther[2])),not (bool(IAPSelf[3]) ^ bool(IAPOther[3])),not (bool(IAPSelf[4]) ^ bool(IAPOther[4]))],
+
 			#"social":[not (bool(self.leaderboard)^bool(otherApp.leaderboard))],
 			"social":[not (bool(SocialSelf[1] ^ bool(SocialOther[1])))],
+
 			#"structure":[not (bool(self.push_notification^bool(otherApp.push_notification)))]
 			"structure":[not (bool(StructureSelf[1]) ^ bool(StructureOther[1]))],
+
 			#"test": [not (bool(TestSelf[1]) ^ bool(TestOther[1])),not (bool(TestSelf[2]) ^ bool(TestOther[2])),not (bool(TestSelf[3]) ^ bool(TestOther[3])), not (bool(TestSelf[4]) ^ bool(TestOther[4])),not (bool(TestSelf[5]) ^ bool(TestOther[5])),not (bool(TestSelf[6]) ^ bool(TestOther[6]))]
 			"test": [not (bool(TestSelf[1]) ^ TestOther), not (bool(TestSelf[2]) ^ TestOther),
 			         not (bool(TestSelf[3]) ^ TestOther), not (bool(TestSelf[4]) ^ TestOther),

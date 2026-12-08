@@ -5,17 +5,13 @@ import re
 
 def detective(content,comparators):
 	content_low=content.lower()
-	#content_low = content_low.replace("abonnement de type season pass","")
 	for a in comparators:
 		a=a.lower()
-		#print("is there", comparators)
-		if a=="abonnement":
+		if a=="abonnement": #TODO: what's this?
 			if a in content_low:
-				#print("is there",content_low)
 				return True
 
 		if a in content_low:
-			#print("is there",content_low)
 			return True
 	return False
 
@@ -27,13 +23,6 @@ class Truth_final:
 	def checkConsummable(self,data,count):
 		check = data["Q3.8"][count]#microtransaction
 		if (isinstance(check, str)):
-			#checker = re.split(', | \n |,',check)
-			#print(checker)
-			#if(("Biens non durables (consumable)" in checker) or ("Biens non durables (<em>consumable</em>)" in checker)) or("Biens non durables " in checker)):
-			# if("biens non durables" in check.lower()):
-			# 	return True
-			# else:
-			# 	return False
 			return detective(check,['Biens non durables','Monnaie','Items aléatoires'])
 		else:
 			return False
@@ -45,11 +34,7 @@ class Truth_final:
 	def checkPermanent(self,data,count):
 		check = data["Q3.8"][count]
 		if (isinstance(check, str)):
-		#checker = check.split(",")
-			#check = "Biens non durables (consumable),Monnaie « Premium » (conversion de devises/hard currency)"
 			checker = re.split(', | \n |,',check)
-			#print(checker)
-			#if(("Achat complet" in checker) or ("Retrait des publicités" in checker) or ("Biens durables (non-consumable)" in checker or("Biens non durables (<em>consumable</em>)" in checker) or ("Vente de chapitres ou de sections de jeu" in checker))):
 			return detective(check,['Biens durables','Vente de chapitres ou de sections de jeu','Retrait des publicités'])
 		else:
 			return False
@@ -57,7 +42,6 @@ class Truth_final:
 	def checkSub(self,data,count):
 		check=data["Q3.8"][count]
 		if (isinstance(check, str)):
-			#print(detective(check,['Abonnement']),data["Q2.2_1"][count])
 			checker = re.split(', | \n |,',check)
 			#checker = re.split(' ', check) #TODO: fix this
 			#check=check.replace("Abonnement de type Season Pass","")
@@ -100,7 +84,6 @@ class Truth_final:
 	def checkOfferwall(self,data,count):
 		check = data["Q4.3"][count]
 		if (isinstance(check, str)):
-			#print("yes")
 			checker = re.split(', | \n |,', check)
 			return detective(check, ['Mur d’offres'])
 		else:
@@ -192,27 +175,14 @@ class Truth_final:
 		else:
 			return 'zzzzzz'
 
-	# def get_indicated_id(self,data,count):
-	# 	url = data["Q2.3.1"][count].strip()
-	# 	pos = url.find("id")
-	# 	url = url[(pos + 3):]
-	# 	end = url.find("&")
-	# 	if (not end == -1):
-	# 		indicated_id = url[:end]
-	# 		return indicated_id
-	# 	else:
-	# 		return ""
 
-
+#TODO: make names generic
 	def loadTruth_final(self,file):
 		print(file,"final")
 		#TODO:remove hard-coded value
-		#data = pd.read_excel(r"Donnees_vraies.xlsx")
-		#data = pd.read_excel(io=file,sheet_name="Données (total)")
 		data = pd.read_excel(io=file, sheet_name="Données (total)")
 		secondata=pd.read_excel(io=file,sheet_name="Sheet1")
 		seconddf=pd.DataFrame(secondata)
-		#df=pd.DataFrame(data,columns=["Titre du jeu (Android)"])
 		df=pd.DataFrame(data)
 		for count in range(len(df["Q2.2_1"])): #Titre de jeu (Android)
 			#try:
@@ -220,21 +190,16 @@ class Truth_final:
 			tempo = df["Q2.2_1"][count]
 			tempo2 = df["Q4.2"][count]
 			tempo3 = df["Q3.2"][count]
-			# print(tempo3=="Gratuit")
 			is_nan = (isinstance(tempo, str) and (isinstance(tempo2, str) or isinstance(tempo2, bool) or True) and isinstance(tempo3, str))
 			if is_nan:
 				if tempo3.lower()=="gratuit":
 					app.gratuite=True
 				if tempo3.lower()=="payant":
 					app.gratuite=True
-			#tempo_more = seconddf["Q2.3.1"][count]
 			tempo_more = df["Q2.2_1"][count]
 			is_nan_more = (isinstance(tempo_more, str))
 			if is_nan and app.gratuite:
-				#print("inside",df["Q2.2_1"][count].strip())
 				app.name=df["Q2.2_1"][count].strip()
-				#testDate=df["StartDate"][count]#.strip()
-				#app.dateTest = str(testDate)
 				app.publicationYear=df["Q2.5_5"][count]#année publication
 				app.publicationYear=count
 				app.version=df["Q2.8_1"][count]#version testé
@@ -242,9 +207,6 @@ class Truth_final:
 				app.consummableIAP = self.checkConsummable(df, count)
 				app.permanentIAP = self.checkPermanent(df,count)
 				app.subIAP = self.checkSub(df,count)
-				#print(app.subIAP,"######",app.name,count)
-				#print("###########",self.checkSub(seconddf,count),"########",app.name,count)
-				#print(app.subIAP,app.name)
 				app.offerwall=self.checkOfferwall(df,count)
 
 				app.rewardedAds=self.checkRewarded(df,count)
@@ -262,10 +224,6 @@ class Truth_final:
 
 				#if is_nan_more:
 				#	app.url=df["Q2.3.1"][count].strip()
-
-			#print(app.name,app.nativeAds)
-				#print(app.name)
-
 				# if(app.name in self.list_apps):
 				# 	print("what?")
 				# 	#print(app.name)
@@ -285,8 +243,6 @@ class Truth_final:
 			#except:
 			else:
 				a=0
-				#print("nope :(")
-		#print("aaaaaaa######################################")
 		# for count in range(len(seconddf["Q2.2_1"])):
 		# 	#print("aaaabeforea", app.name, app.subIAP, count)
 		# 	tempo = seconddf["Q2.2_1"][count]
