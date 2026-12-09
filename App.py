@@ -1,5 +1,6 @@
 import tkinter as tk #removed TK
 import exporter #removed TK
+import settings
 from View import View
 from loguru import logger #removeTK
 from contextlib import contextmanager
@@ -57,9 +58,11 @@ class App_linux():
 
 if __name__ == '__main__':
 
-	# TODO: delete app=App_linux()
-	#TODO: delete folder="../final_apps_decomp_deobf/"
-	# TODO: delete app.controller.analyse_cli(folder)
-	app = App()
-	app.mainloop()
+	if settings.appSettings.GUI:
+		app=App_linux()
+		folder=settings.AnalysisSettings.AppFolder
+		app.controller.analyse_cli(folder)
+	else:
+		app = App()
+		app.mainloop()
 
