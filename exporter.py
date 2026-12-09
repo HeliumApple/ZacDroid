@@ -25,7 +25,6 @@ DataFrame={settings.dataFrameInfo.Name:[],
 
 
 def export(application_list,file):
-    #TODO: protect against different list length
     for count in range(0,len(application_list)):
         DataFrame[settings.dataFrameInfo.Name].append(application_list[count].name)
         DataFrame[settings.dataFrameInfo.Developper].append(application_list[count].developer)

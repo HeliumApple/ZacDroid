@@ -10,18 +10,11 @@ import loguru
 from google_play_scraper import app
 
 import Truths_final
-import Truths_two
 import application
 
 from concurrent.futures import as_completed
 
-# TODO: translate
 import settings
-
-"""contiens les IDs des applications avec le nom correspondant"""
-#translation_file="translation_file.txt"
-#mode=""
-
 
 def strToBool(string):
 	"""convert string value to boolean type
@@ -71,31 +64,32 @@ def GetStoreInfo(application):
 		infos = app(application.id)
 	except:
 		print("Couldn't find",application.id)
-		#TODO: make this safer
 		application.Title=application.id
 		return 0
-	if(infos["developer"] is not None):
-		application.developer = infos["developer"]
-	if(infos["released"] is not None):
-		application.publicationYear = infos["released"][-4:]
+
+	if(infos[settings.googlePlayScrapperSettings.developer] is not None):
+		application.developer = infos[settings.googlePlayScrapperSettings.developer]
+	if(infos[settings.googlePlayScrapperSettings.released] is not None):
+		application.publicationYear = infos[settings.googlePlayScrapperSettings.released][-4:]
 	else:
 		application.publicationYear = -1
 
-	if(infos["realInstalls"] is not None):
-		application.Downloads = str(infos["realInstalls"])
+	if(infos[settings.googlePlayScrapperSettings.realInstalls] is not None):
+		application.Downloads = str(infos[settings.googlePlayScrapperSettings.realInstalls])
 
-	if(infos["score"] is not None):
-		application.Note = str(infos["score"])
+	if(infos[settings.googlePlayScrapperSettings.score] is not None):
+		application.Note = str(infos[settings.googlePlayScrapperSettings.score])
 
-	if(infos["genre"] is not None):
-		application.category = infos["genre"]
+	if(infos[settings.googlePlayScrapperSettings.genre] is not None):
+		application.category = infos[settings.googlePlayScrapperSettings.genre]
 
-	if(infos["contentRating"] is not None):
-		application.ESRB = infos["contentRating"]
+	if(infos[settings.googlePlayScrapperSettings.score] is not None):
+		application.ESRB = infos[settings.googlePlayScrapperSettings.score]
 
-	if(infos["title"] is not None):
-		application.Title=infos["title"]
-	prices = infos["inAppProductPrice"]
+	if(infos[settings.googlePlayScrapperSettings.title] is not None):
+		application.Title=infos[settings.googlePlayScrapperSettings.title]
+
+	prices = infos[settings.googlePlayScrapperSettings.inAppProductPrice]
 
 	if(prices is not None):
 		prices = prices.split()
@@ -122,7 +116,6 @@ def getContext(i,fileLines,width):
 	:param width: how many lines of code around the specified line will be returned
 	:return: a string of the lines before and after the concerned line
 	"""
-	#width=10
 	context=""
 	if i>width and i<(len(fileLines)-width):
 		for l in range(i-width,i+width):
@@ -179,302 +172,31 @@ inapp_type_pattern_sku = re.compile(r'BillingClient\.SkuType\.INAPP|"inapp"')
 consume_pattern_sku = re.compile(r'consumeAsync\s*\(')
 persist_pattern_sku = re.compile(r'putBoolean|putString|save|prefs\.edit\(\)')
 
-# test1="loadbanneradasync"
-# test2="setadsize(adsize.banner)"
-# test3="setadsize(adsize\.banner)"
-# test4="bannerview"
-# test5="MaxAdView"
-# test6="BannerAdView"
-# test7="adconfig.adsize.banner"
-# test8="adconfig\.adsize\.banner"
 
-test1="onUserEarnedReward" #google
-test2="RewardedVideoAdListener" #facebook thing
-test3="DisplayRewardedVideoAd" #unity
-test4="createRewardedAd" #lovin app thing
-test5="showRewardedAd" #ironsource
-test6="new RewardedAd" #vungle
-test7="new PAGRewardedRequest" #pangle
-test8="RewardedAd.load()" #Mintegral mbbanner?
-
-test7="InterstitialListener()" #mintegral?
-test8="PAGInterstitialRequest" #pangle inter
-
-test9="BillingClient.ProductType.SUBS"
-test10="acknowledgePurchase()"
-test11="ProductType.SUBS"
-test12="MaxInterstitialAd"
-test13="showInterstitial"
-test14="import com.vungle.ads.interstitialAd"
-test15="Getmaxadcount"
-test16="Getmaxpreloadedadcount"
-
-# test9="loadbanneradasync"
-# test10="setadsize(adsize.banner)"
-# test11="size=\"banner\""
-# test12="size=\'banner\'"
-# test13="size=\'BANNER\'"
-# test14="size=\"BANNER\""
-# test15="size"
-# test16="banner"
-
-
-# test9="pagbanneradloadlistener"
-# test10="banner.loadAd"
-# test11="banner\.loadAd"
-# test12="com.google.android.gms.gcm.GcmReceiver"
-# test13="android.app.NotificationManager"
-# test14="com.google.firebase.MESSAGING_EVENT"
-# test15="com.google.android.c2dm.intent.RECEIVE"
-# test16="com.google.firebase.INSTANCE_ID_EVENT"
-#(change if required) interstitial ads
-# test9="permanentpurchase"
-# test10="permanent_purchase"
-# test11=" permanentpurchase"
-# test12=" permanent_purchase"
-# test13="unlock_purchase"
-# test14="unlockpurchase"
-# test15=" unlock_purchase"
-# test16=" unlockpurchase"
-
-##########################notification final#######################
-test1="getNotificationChannelId"
-test2="showNotification"
-test3="checkIfPendingNotificationIsRegistered"
-test4="checkNotificationStatus"
-test5="getNotificationManagerImpl"
-test6="cancelDisplayedNotification"
-test7="cancelAllPendingNotificationIntents"
-test8="enqueueNotification"
-
-test9="[^a-zA-Z0-9]NotificationCompat.Builder"
-test10="[^a-zA-Z0-9]createNotificationChannel"
-test11="[^a-zA-Z0-9]notificationManager.notify"
-test12="[^a-zA-Z0-9]NotificationManager"
-test13="[^a-zA-Z0-9]onMessageReceived"
-test14="[^a-zA-Z0-9]setPriority(NotificationCompat.PRIORITY_MAX)"
-test15="areNotificationsEnabled"
-test16="[^a-zA-Z0-9]setPriority(NotificationCompat.PRIORITY_HIGH)"
-test17="[^a-zA-Z0-9]NotificationCompat.Builder"
-test18="[^a-zA-Z0-9]createNotificationChannel"
-test19="[^a-zA-Z0-9]notificationManager.notify"
-test20="[^a-zA-Z0-9]NotificationManager"
-test21="[^a-zA-Z0-9]onMessageReceived"
-test22="[^a-zA-Z0-9]setPriority(NotificationCompat.PRIORITY_MAX)"
-test23="[^a-zA-Z0-9]areNotificationsEnabled"
-test24="[^a-zA-Z0-9]setPriority(NotificationCompat.PRIORITY_HIGH)"
-################################
-
-#subs
-# test1="[^a-zA-Z0-9]acknowledgePurchase[^a-zA-Z0-9]"
-# test2="[^a-zA-Z0-9]setSubscriptionUpdateParams[^a-zA-Z0-9]"
-# test3="[^a-zA-Z0-9]setSubscriptionReplacementMode[^a-zA-Z0-9]"
-# #test4="BillingClient.consumeAsync"
-# test4="^(?!.*\b(?:void|static|private|public)\s+consumeAsync\b).*consumeAsync.*"
-# test5="[^a-zA-Z0-9]setProductType(\"SUBS\")[^a-zA-Z0-9]"
-# test6="\"subs\""
-# #test6="consumePurchase"
-# test7="BillingClient\.SkuType\.SUBS"
-# test8="^(?!.*\b(?:void|static|private|public)\s+ConsumeResponseListener\b).*ConsumeResponseListener.*"
-
-#reward file: "rewarded_lovin_maybe"
-# test1="getoptionscontentviewgroup"
-# test2="getrepeatinginterval"
-# test3="getbodytextview"
-# #test4="BillingClient.consumeAsync"
-# test4="getcalltoactionbutton"
-# test5="getfixedpositions"
-# test6="geticoncontentview"
-# #test6="consumePurchase"
-# test7="getmainview"
-# test8="getadvertisertextview"
-
-#interstitial
-
-# test1="features"
-# test2="gettracingmode"
-# test3="getcustomincludedcategories"
-# #test4="BillingClient.consumeAsync"
-# test4="getpredefinedcategories"
-# test5="getvendorid"
-# test6="getadvertisingid"
-# #test6="consumePurchase"
-# test7="onclosed"
-# test8="countitems"
-
-
-
-
-# test1="onConsumeResponse"
-# test2=":consume"
-# test3="IInAppBillingService.consumePurchase"
-# #test4="BillingClient.consumeAsync"
-# test4="consumeAsync"
-# test5="setProductType(\"inapp\")"
-# #test6="\"inapp\""
-# test6="consumePurchase"
-# test7="getPurchaseState"
-# test8="ConsumeResponseListener"
-# #################################
-# test1="skutype"
-# test2="clickedview"
-# test3="setdataprocessingoptions"
-# #test4="BillingClient.consumeAsync"
-# test4="imageurls"
-# test5="setcta"
-# test6="oncompletedlistener"
-# #test6="consumePurchase"
-# test7="setbuttonicon"
-# test8="getaccesskey"
-#
-# test9=" skutype"
-# test10=" clickedview"
-# test11=" setdataprocessingoptions"
-# test12=" imageurls"
-# test13=" setcta"
-# test14=" oncompletedlistener"
-# test15=" setbuttonicon"
-# test16=" getaccesskey"
-#
-# test17="acknowledgementState"
-# test18="products.consume"
-# test19="notificationManager.notify"
-# test20="NotificationManager"
-# test21="IInAppBillingService.consumePurchase"
-# test22="BillingClient.consumeAsync"
-# test23="setProductType(\"inapp\")"
-# test24="\"inapp\""
-# ########################################
-#test24="setPriority(NotificationCompat.PRIORITY_HIGH)"
-
-#offerwall_strigns=["airplay.startsmartwallad","airplay.startappwall","ironsource.showofferwall","ironsource.setofferwalllistener","showofferswall","showofferwalldialog","adtype.wall","openintegralwall","recommendwallsdk","showappoffers","showgameoffers","adwall","showappoffers","showappoffernoscore","openadwall","showkuguosprite","appdrivermanager"]
-offerwall_strigns=["offerwall","public","airplay.startsmartwallad","airplay.startappwall","ironsource.showofferwall","ironsource.setofferwalllistener","showofferswall","showofferwalldialog","adtype.wall","openintegralwall","recommendwallsdk","showappoffers","showgameoffers","adwall","showappoffers","showappoffernoscore","openadwall","showkuguosprite","appdrivermanager"]
-
-##################consummable precision rappel#################
-# test1="getaccesskey" #0.803 0.736
-# test2="setdataprocessingoptions" #0.767 0.778
-# test3="setcta"# 0.767 0.778
-# #test4="BillingClient.consumeAsync"
-# test4="setonshakelistener"#0.788 0.722
-# test5="trackevent" #0.612 0.833
-# test6="setclienttoken" #0.731 0.792
-# #test6="consumePurchase"
-# test7="isadloaded" #0.765 0.722
-# test8="onmessagereceived" #0.646 0.861
-#
-# test9="valuescustom" #0.711 0.819
-# test10="isdebug" #0.347 0.931
-# test11="setbuttontext" #0.753 0.764
-# test12="hasappid" #0.724 0.764
-# test13="getusergender" #0.727 0.778
-# test14="getcarriername" #0.602 0.819
-# test15="au" #0.283 0.958
-# test16="onrewardedvideocompleted" #0.773 0.708
-#
-# test17="createerrormessage" #n/a(all falses)
-# test18="ao" #n/a(all falses)
-# test19="ax" #n/a(all falses)
-# test20="getzoneid" #0.773 0.708
-#########
-# test21="IInAppBillingService.consumePurchase"
-# test22="BillingClient.consumeAsync"
-# test23="setProductType(\"inapp\")"
-# test24="\"inapp\""
-#
-# test17="void dispatchdraw(canvas canvas)"
-# test18="string getstring(string str)"
-# test19="float getpivotx()"
-# test20="float getpivoty()"
-# test21="void enable()"
-# test22="task start()"
-# test23="int getoriginalpriority()"
-# test24="string getticker()"
-#
-# test17="POST_NOTIFICATIONS"
-# test18="firebasemessagingregistrar"
-# test19="firebasemessagingservice"
-# test20="permission.send"
-# test21="intent.receive"
-# test22="broadcastreceiver"
-# test23="public int getoriginalpriority()"
-# test24="public string getticker()"
-###consummable all code
-# test1="[^a-zA-Z0-9]ad_revenue[^a-zA-Z0-9]"
-# test2="[^a-zA-Z0-9]910[^a-zA-Z0-9]"
-# test3="[^a-zA-Z0-9]click_time[^a-zA-Z0-9]"
-# test4="[^a-zA-Z0-9]1194[^a-zA-Z0-9]"
-# test5="[^a-zA-Z0-9]1154[^a-zA-Z0-9]"
-# test6="[^a-zA-Z0-9]691[^a-zA-Z0-9]"
-# test7="[^a-zA-Z0-9]834[^a-zA-Z0-9]"
-# test8="[^a-zA-Z0-9]1584[^a-zA-Z0-9]"
-# test8="[^a-zA-Z0-9]1319[^a-zA-Z0-9]"
-# test8="[^a-zA-Z0-9]POST_NOTIFICATIONS[^a-zA-Z0-9]"
-#test8=".*"
-
-
-###rewarded???###
-# test1="bufferedinputstream"
-# test2="oncompletedlistener"
-# test3="actiontype"
-# test4="applinks"
-# test5="nativeapploginmethodhandler"
-# test6="graphrequest"
-# test7="loginmethodhandler"
-# test8="login"
-#
-# test9="noautoexceptionhandling"
-# test10="webloginmethodhandler"
-# test11="rewardedvideoadextendedlistener"
-# test12="authenticationtokenmanager"
-# test13="limits"
-# test14="webdialog"
-# test15="oidcsecurityutil"
-# test16="refreshtokeninfo"
-# test17="[^a-zA-Z0-9]nonceutil[^a-zA-Z0-9]"
-# test18="authenticationtokencache"
-# test19="inapppurchaseutils"
-# test20="inapppurchaseskudetailswrapper"
-# test21="inapppurchasemanager"
-# test22="inapppurchaseloggermanager"
-# test23="inapppurchasebillingclientwrapper"
-# test24="loginconfiguration"
-###end###
-
-test1="[^a-zA-Z0-9]platform_name[^a-zA-Z0-9]"
-test2="[^a-zA-Z0-9]OnInterstitialAdLoaded[^a-zA-Z0-9]"
-test3="[^a-zA-Z0-9]TrackingInfo[^a-zA-Z0-9]"
-test4="[^a-zA-Z0-9]FullScreenAdListener[^a-zA-Z0-9]"
-test5="[^a-zA-Z0-9]AD_OPTIONS_VIEW_SIZE[^a-zA-Z0-9]"
-test6="[^a-zA-Z0-9]VideoViewed[^a-zA-Z0-9]"
-test7="[^a-zA-Z0-9]Bidpayload[^a-zA-Z0-9]"
-test8="[^a-zA-Z0-9]OnInterstitialAdClicked[^a-zA-Z0-9]"
-
-test9="[^a-zA-Z0-9]onUserEarnedReward[^a-zA-Z0-9]"
-test10="[^a-zA-Z0-9]RewardedVideoAdListener[^a-zA-Z0-9]"
-test11="[^a-zA-Z0-9]DisplayRewardedVideo[^a-zA-Z0-9]"
-test12="[^a-zA-Z0-9]createRewardedAd[^a-zA-Z0-9]"
-test13="[^a-zA-Z0-9]showRewardedAd[^a-zA-Z0-9]"
-test14="[^a-zA-Z0-9]new RewardedAd[^a-zA-Z0-9]"
-test15="new PAGRewardedRequest[^a-zA-Z0-9]"
-test16="[^a-zA-Z0-9]RewardedAd.load()[^a-zA-Z0-9]"
-# test17="[^a-zA-Z0-9]NotificationCompat.Builder"
-# test18="[^a-zA-Z0-9]createNotificationChannel"
-# test19="[^a-zA-Z0-9]notificationManager.notify"
-# test20="[^a-zA-Z0-9]NotificationManager"
-# test21="[^a-zA-Z0-9]onMessageReceived"
-# test22="[^a-zA-Z0-9]setPriority(NotificationCompat.PRIORITY_MAX)"
-# test23="[^a-zA-Z0-9]areNotificationsEnabled"
-# test24="[^a-zA-Z0-9]setPriority(NotificationCompat.PRIORITY_HIGH)"
-
-
-notif_1="com.google.android.c2dm.intent.RECEIVE"
-notif_2="com.google.firebase.messaging.FirebaseMessagingService"
-notif_3="com.google.firebase.MESSAGING_EVENT"
-notif_4="com.google.firebase.iid.FirebaseInstanceIdReceiver"
-notif_t="android.permission.POST_NOTIFICATIONS"
-notif_m="com.google.firebase.messaging"
-
-"""compile regex for the test terms"""
+test1=settings.AnalysisPatterns.test1
+test2=settings.AnalysisPatterns.test2
+test3=settings.AnalysisPatterns.test3
+test4=settings.AnalysisPatterns.test4
+test5=settings.AnalysisPatterns.test5
+test6=settings.AnalysisPatterns.test6
+test7=settings.AnalysisPatterns.test7
+test8=settings.AnalysisPatterns.test8
+test9=settings.AnalysisPatterns.test9
+test10=settings.AnalysisPatterns.test10
+test11=settings.AnalysisPatterns.test11
+test12=settings.AnalysisPatterns.test12
+test13=settings.AnalysisPatterns.test13
+test14=settings.AnalysisPatterns.test14
+test15=settings.AnalysisPatterns.test15
+test16=settings.AnalysisPatterns.test16
+test17=settings.AnalysisPatterns.test17
+test18=settings.AnalysisPatterns.test18
+test19=settings.AnalysisPatterns.test19
+test20=settings.AnalysisPatterns.test20
+test21=settings.AnalysisPatterns.test21
+test22=settings.AnalysisPatterns.test22
+test23=settings.AnalysisPatterns.test23
+test24=settings.AnalysisPatterns.test24
 
 test_one = re.compile(test1, re.IGNORECASE)
 test_two = re.compile(test2, re.IGNORECASE)
@@ -501,45 +223,17 @@ test_twentytwo = re.compile(test22, re.IGNORECASE)
 test_twentrythree = re.compile(test23,re.IGNORECASE)
 test_twentyfour = re.compile(test24,re.IGNORECASE)
 
-"""compile regex for the terms used to detect various aspects"""
-consummablePattern = re.compile("consume", re.IGNORECASE)
+consummablePattern = re.compile(settings.AnalysisPatterns.consummable)
+permanentPattern = re.compile(settings.AnalysisPatterns.permanentPattern)
+subPattern = re.compile(settings.AnalysisPatterns.subPattern)
+rewardedPattern = re.compile(settings.AnalysisPatterns.rewardedPattern)
+InterPattern = re.compile(settings.AnalysisPatterns.InterPattern)
+removeAdPattern = re.compile(settings.AnalysisPatterns.removeAdPattern)
+nativeAdsPattern = re.compile(settings.AnalysisPatterns.nativeAdsPattern)
+pushNotificationPattern = re.compile(settings.AnalysisPatterns.pushNotificationPattern)
+leaderboardPattern = re.compile(settings.AnalysisPatterns.leaderboardPattern)
+offerwallPattern=re.compile(settings.AnalysisPatterns.offerwallPattern)
 
-permanentPattern = re.compile("owned")
-# permanentPattern=re.compile("startup")
-
-subPattern = re.compile("subscribe")
-#subPattern = re.compile("isautorenewing")
-
-# rewardedPattern = re.compile("OnUserEarnedRewardListener")
-#rewardedPattern = re.compile("onuserearnedrewardlistener")
-# rewardedPattern = re.compile("label1044")
-
-rewardedPattern = re.compile("earnedrewar.*")
-
-InterPattern = re.compile("unityads")
-removeAdPattern = re.compile("remove ads",re.IGNORECASE)
-
-nativeAdsPattern = re.compile("AdSize\.BANNER")
-nativeAdsPattern2 = re.compile("Adsize\.LARGE_BANNER")
-nativeAdsPattern3 = re.compile("AdSize")
-
-pushNotificationPattern = re.compile("android.permission.POST_NOTIFICATIONS")
-
-leaderboardPattern = re.compile("getLeaderboardsClient")
-
-offerwall_stuff = []
-for a in offerwall_strigns:
-	offerwall_stuff.append(re.compile(a))
-
-	###################################################
-# consummablePattern = re.compile("consumepurchase") #consumable purchase
-# earnedPattern= re.compile("earnedreward") #rewarded ads
-# subscribePattern=re.compile("isAutoRenewing") #subscription
-# interstitialPattern=re.compile("onadshowedfullscreencontent") #interstitial ads
-# InterPattern=re.compile("onadshowedfullscreencontent") #also interstitial ads
-offerwallPattern=re.compile("offerwall") #offerwalls
-# permanentIAP=re.compile("getpurchasestate") #non-consummable purchases
-# notificationPattern=re.compile("createnotificationChannel") #push notification
 
 
 @loguru_disable("androguard")
@@ -559,7 +253,7 @@ class Model:
 
 	""""Load the dataset of manually analyzed applications"""
 	reals=Truths_final.Truth_final()
-	list_truths_two=reals.loadTruth_final("datasets/donne_vrai_phase_fin_whatC.xlsx")
+	list_truths_two=reals.loadTruth_final(settings.dataset.fileName)
 	final_Truth = reals.getTruths_final()
 	list_Truths = final_Truth
 
@@ -643,8 +337,6 @@ class Model:
 				# Can happen in case of eg: mismatch between retrieved name
 				title=self.translation[self.list_applis[count].id]
 				exist=True
-			# if(title in self.list_Truths):
-			# 	exist=True
 			else:
 				exist=False #app never found
 			if(exist):
@@ -681,8 +373,7 @@ class Model:
 		return the data's json
 		:return: string
 		"""
-		jsony="{\"apps\":["
-		#print(self.list_applis)
+		jsonData="{\"apps\":["
 		for app in self.list_applis:
 			x=("{"
 			f'"UseUnity": "{str(app.UseUnity)}",'
@@ -701,7 +392,6 @@ class Model:
 			f'"PrivacyPolicy" : "{str(app.PrivacyPolicy)}",'
 
 			f'"id" : "{str(app.id)}",'
-			#f'"name" : "{str(app.name)}",'
 			f'"consummableIAP" : "{str(app.consummableIAP)}",'
 			f'"permanentIAP" : "{str(app.permanentIAP)}",'
 			f'"subIAP" : "{str(app.subIAP)}",'
@@ -752,11 +442,11 @@ class Model:
 			f'"test23" : "{str(app.test23)}",'
 			f'"test24" : "{str(app.test24)}",'
 			f'"NotifPerm" : "{str(app.NotifPerm)}"')
-			jsony = jsony + f'{x}'+"},"
-		jsony=jsony[:-1]
-		jsony = jsony + "]}"
+			jsonData = jsonData + f'{x}'+"},"
+		jsonData=jsonData[:-1]
+		jsonData = jsonData + "]}"
 		self.list_applis=[]
-		return jsony
+		return jsonData
 
 	def get_data_import(self,importation):
 		"""
@@ -786,7 +476,6 @@ class Model:
 			appli.PrivacyPolicy = bool(applications['PrivacyPolicy'])
 
 			appli.id = applications['id']
-			#appli.name = applications['name']
 			#TODO: check this
 			appli.name = "ABCD"
 			appli.consummableIAP = strToBool(applications['consummableIAP'])
@@ -838,64 +527,6 @@ class Model:
 			appli.test22 = strToBool(applications['test22'])
 			appli.test23 = strToBool(applications['test23'])
 			appli.test24 = strToBool(applications['test24'])
-
-			ab1 = appli.test1 or appli.test2 or appli.test3 or appli.test4 or appli.test5 or appli.test6 or appli.test7 or appli.test8
-			ab2 = appli.test2 or appli.test1 or appli.test3 or appli.test4 or appli.test5 or appli.test6 or appli.test7 or appli.test8
-			ab3 = appli.test3 or appli.test1 or appli.test2 or appli.test4 or appli.test5 or appli.test6 or appli.test7 or appli.test8
-			ab4 = appli.test4 or appli.test1 or appli.test2 or appli.test3 or appli.test5 or appli.test6 or appli.test7 or appli.test8
-			ab5 = appli.test5 or appli.test1 or appli.test2 or appli.test3 or appli.test4 or appli.test6 or appli.test7 or appli.test8
-			ab6 = appli.test6 or appli.test1 or appli.test2 or appli.test3 or appli.test4 or appli.test5 or appli.test7 or appli.test8
-			ab7 = appli.test7 or appli.test1 or appli.test2 or appli.test3 or appli.test4 or appli.test5 or appli.test6 or appli.test8
-			ab8 = appli.test8 or appli.test1 or appli.test2 or appli.test3 or appli.test4 or appli.test5 or appli.test6 or appli.test7
-
-			ab9 = appli.test9 or appli.test10 or appli.test11 or appli.test12 or appli.test13 or appli.test14 or appli.test15 or appli.test16
-			ab10 = appli.test10 or appli.test9 or appli.test11 or appli.test12 or appli.test13 or appli.test14 or appli.test15 or appli.test16
-			ab11 = appli.test11 or appli.test9 or appli.test10 or appli.test12 or appli.test13 or appli.test14 or appli.test15 or appli.test16
-			ab12 = appli.test12 or appli.test9 or appli.test10 or appli.test11 or appli.test13 or appli.test14 or appli.test15 or appli.test16
-			ab13 = appli.test13 or appli.test9 or appli.test10 or appli.test11 or appli.test12 or appli.test14 or appli.test15 or appli.test16
-			ab14 = appli.test14 or appli.test9 or appli.test10 or appli.test11 or appli.test12 or appli.test13 or appli.test15 or appli.test16
-			ab15 = appli.test15 or appli.test9 or appli.test10 or appli.test11 or appli.test12 or appli.test13 or appli.test14 or appli.test16
-			ab16 = appli.test16 or appli.test9 or appli.test10 or appli.test11 or appli.test12 or appli.test13 or appli.test14 or appli.test15
-
-			# appli.test1 = ab1
-			# appli.test2 = ab2
-			# appli.test3 = ab3
-			# appli.test4 = ab4
-			# appli.test5 = ab5
-			# appli.test6 = ab6
-			# appli.test7 = ab7
-			# appli.test8 = ab8
-			# appli.test9 = ab9
-			# appli.test10 = ab10
-			# appli.test11 = ab11
-			# appli.test12 = ab12
-			# appli.test13 = ab13
-			# appli.test14 = ab14
-			# appli.test15 = ab15
-			# appli.test16 = ab16
-
-			# appli.test1=appli.test1 and strToBool(applications['NotifPerm'])
-			# appli.test2 = appli.test2 and strToBool(applications['NotifPerm'])
-			# appli.test3 = appli.test3 and strToBool(applications['NotifPerm'])
-			# appli.test4 = appli.test4 and strToBool(applications['NotifPerm'])
-			# appli.test5 = appli.test5 and strToBool(applications['NotifPerm'])
-			# appli.test6 = appli.test6 and strToBool(applications['NotifPerm'])
-			# appli.test7 = appli.test7 and strToBool(applications['NotifPerm'])
-			# appli.test8 = appli.test8 and strToBool(applications['NotifPerm'])
-			# appli.test9 = appli.test9 and strToBool(applications['NotifPerm'])
-			# appli.test10 = appli.test10 and strToBool(applications['NotifPerm'])
-			# appli.test11 = appli.test11 and strToBool(applications['NotifPerm'])
-			# appli.test12 = appli.test12 and strToBool(applications['NotifPerm'])
-			# appli.test13 = appli.test13 and strToBool(applications['NotifPerm'])
-			# appli.test14 = appli.test14 and strToBool(applications['NotifPerm'])
-			# appli.test15 = appli.test15 and strToBool(applications['NotifPerm'])
-			# appli.test16 = appli.test16 and strToBool(applications['NotifPerm'])
-			# appli.test17 = appli.test17 and strToBool(applications['NotifPerm'])
-			# appli.test18 = appli.test18 and strToBool(applications['NotifPerm'])
-
-			#appli.test17=appli.test16 or appli.test13
-			#appli.NotifPerm=strToBool(applications['NotifPerm'])
-
 			self.list_applis.append(appli)
 
 
@@ -909,10 +540,9 @@ class Model:
 			tested=[]
 			title=""
 			exist=False
-			curr=self.list_applis[count].getData()["IAP"]
+			curr=self.list_applis[count].getData()[settings.DataSettings.IAP]
 			if(self.list_applis[count].Title in self.list_Truths):
 				title=self.list_applis[count].Title
-				#exist=True
 			elif(self.list_applis[count].id in self.translation):
 				title=self.translation[self.list_applis[count].id]
 
@@ -920,14 +550,15 @@ class Model:
 				exist=True
 			else:
 				exist=False
-				print("don't exist",title)
+				print("Doesn't exist:",title)
+
 			if(exist):
 				res = self.list_Truths[title]
 				comp = self.list_applis[count].getComparision(res)
-				tested.append(comp["IAP"][0])
-				tested.append(comp["IAP"][1])
-				tested.append(comp["IAP"][2])
-				tested.append(comp["IAP"][3])
+				tested.append(comp[settings.DataSettings.IAP][0])
+				tested.append(comp[settings.DataSettings.IAP][1])
+				tested.append(comp[settings.DataSettings.IAP][2])
+				tested.append(comp[settings.DataSettings.IAP][3])
 				iap[0].append([curr[0], self.colors[3]])
 				iap[1].append([curr[1], self.colors[tested[0]]])
 				iap[2].append([curr[2], self.colors[tested[1]]])
@@ -952,7 +583,7 @@ class Model:
 			tested = []
 			exist = False
 			title=""
-			curr = self.list_applis[count].getData()["test"]
+			curr = self.list_applis[count].getData()[settings.DataSettings.test]
 			id = self.list_applis[count].id
 			if (self.list_applis[count].Title in self.list_Truths):
 				title = self.list_applis[count].Title
@@ -966,14 +597,14 @@ class Model:
 				res = self.list_Truths[title]
 				comp = self.list_applis[count].getComparision(res)
 
-				tested.append(comp["test"][0])
-				tested.append(comp["test"][1])
-				tested.append(comp["test"][2])
-				tested.append(comp["test"][3])
-				tested.append(comp["test"][4])
-				tested.append(comp["test"][5])
-				tested.append(comp["test"][6])
-				tested.append(comp["test"][7])
+				tested.append(comp[settings.DataSettings.test][0])
+				tested.append(comp[settings.DataSettings.test][1])
+				tested.append(comp[settings.DataSettings.test][2])
+				tested.append(comp[settings.DataSettings.test][3])
+				tested.append(comp[settings.DataSettings.test][4])
+				tested.append(comp[settings.DataSettings.test][5])
+				tested.append(comp[settings.DataSettings.test][6])
+				tested.append(comp[settings.DataSettings.test][7])
 
 				test[0].append([curr[0], self.colors[3]])
 				test[1].append([curr[1], self.colors[tested[0]]])
@@ -1008,7 +639,7 @@ class Model:
 			tested = []
 			exist = False
 			title=""
-			curr = self.list_applis[count].getData()["test2"]
+			curr = self.list_applis[count].getData()[settings.DataSettings.test2]
 			if (self.list_applis[count].Title in self.list_Truths):
 				title = self.list_applis[count].Title
 			elif (self.list_applis[count].id in self.translation):
@@ -1021,14 +652,14 @@ class Model:
 				res = self.list_Truths[title]
 				comp = self.list_applis[count].getComparision(res)
 
-				tested.append(comp["test2"][0])
-				tested.append(comp["test2"][1])
-				tested.append(comp["test2"][2])
-				tested.append(comp["test2"][3])
-				tested.append(comp["test2"][4])
-				tested.append(comp["test2"][5])
-				tested.append(comp["test2"][6])
-				tested.append(comp["test2"][7])
+				tested.append(comp[settings.DataSettings.test2][0])
+				tested.append(comp[settings.DataSettings.test2][1])
+				tested.append(comp[settings.DataSettings.test2][2])
+				tested.append(comp[settings.DataSettings.test2][3])
+				tested.append(comp[settings.DataSettings.test2][4])
+				tested.append(comp[settings.DataSettings.test2][5])
+				tested.append(comp[settings.DataSettings.test2][6])
+				tested.append(comp[settings.DataSettings.test2][7])
 
 				test[0].append([curr[0], self.colors[3]])
 				test[1].append([curr[1], self.colors[tested[0]]])
@@ -1063,7 +694,7 @@ class Model:
 			tested = []
 			exist = False
 			title=""
-			curr = self.list_applis[count].getData()["test3"]
+			curr = self.list_applis[count].getData()[settings.DataSettings.test3]
 			id=self.list_applis[count].id
 			if (self.list_applis[count].Title in self.list_Truths):
 				title = self.list_applis[count].Title
@@ -1077,16 +708,15 @@ class Model:
 				res = self.list_Truths[title]
 				comp = self.list_applis[count].getComparision(res)
 
-				tested.append(comp["test3"][0])
-				tested.append(comp["test3"][1])
-				tested.append(comp["test3"][2])
-				tested.append(comp["test3"][3])
-				tested.append(comp["test3"][4])
-				tested.append(comp["test3"][5])
-				tested.append(comp["test3"][6])
-				tested.append(comp["test3"][7])
+				tested.append(comp[settings.DataSettings.test3][0])
+				tested.append(comp[settings.DataSettings.test3][1])
+				tested.append(comp[settings.DataSettings.test3][2])
+				tested.append(comp[settings.DataSettings.test3][3])
+				tested.append(comp[settings.DataSettings.test3][4])
+				tested.append(comp[settings.DataSettings.test3][5])
+				tested.append(comp[settings.DataSettings.test3][6])
+				tested.append(comp[settings.DataSettings.test3][7])
 
-				#test[0].append([curr[0], self.colors[3]])
 				test[0].append([id,self.colors[3]])
 				test[1].append([curr[1], self.colors[tested[0]]])
 				test[2].append([curr[2], self.colors[tested[1]]])
@@ -1113,14 +743,14 @@ class Model:
 	def getAds_Test(self):
 		tempo=application.application() #empty app, for amount of stuff in categories
 		ads=[]
-		for a in range(0,len(tempo.getData()["ads"])):
+		for a in range(0,len(tempo.getData()[settings.DataSettings.ads])):
 			ads.append([])
 
 		for count in range(0,len(self.list_applis)):
 			tested=[]
 			exist=False
 			title=""
-			curr=self.list_applis[count].getData()["ads"]
+			curr=self.list_applis[count].getData()[settings.DataSettings.ads]
 			if(self.list_applis[count].Title in self.list_Truths):
 				title=self.list_applis[count].Title
 			elif(self.list_applis[count].id in self.translation):
@@ -1132,11 +762,10 @@ class Model:
 			if(exist):
 				res=self.list_Truths[title]
 				comp=self.list_applis[count].getComparision(res)
-				for a in range(0,len(comp["ads"])):
-					tested.append(comp["ads"][a])
+				for a in range(0,len(comp[settings.DataSettings.ads])):
+					tested.append(comp[settings.DataSettings.ads][a])
 				print(len(curr))
 				for a in range(1,len(curr)):
-					print("current a",a)
 					ads[0].append([curr[0], self.colors[3]])
 					ads[a].append([curr[a], self.colors[tested[a-1]]])
 			else:
@@ -1154,7 +783,7 @@ class Model:
 			tested=[]
 			exist=False
 			title=""
-			curr=self.list_applis[count].getData()["ads"]
+			curr=self.list_applis[count].getData()[settings.DataSettings.ads]
 			if(self.list_applis[count].Title in self.list_Truths):
 				title=self.list_applis[count].Title
 			#	exist=True
@@ -1168,10 +797,10 @@ class Model:
 			if(exist):
 				res = self.list_Truths[title]
 				comp=self.list_applis[count].getComparision(res)
-				tested.append(comp["ads"][0])
-				tested.append(comp["ads"][1])
-				tested.append(comp["ads"][2])
-				tested.append(comp["ads"][3])
+				tested.append(comp[settings.DataSettings.ads][0])
+				tested.append(comp[settings.DataSettings.ads][1])
+				tested.append(comp[settings.DataSettings.ads][2])
+				tested.append(comp[settings.DataSettings.ads][3])
 				ads[0].append([curr[0],self.colors[3]])
 				ads[1].append([curr[1], self.colors[tested[0]]])
 				ads[2].append([curr[2], self.colors[tested[1]]])
@@ -1196,13 +825,11 @@ class Model:
 			tested=[]
 			exist=False
 			title=""
-			curr=self.list_applis[count].getData()["structure"]
+			curr=self.list_applis[count].getData()[settings.DataSettings.structure]
 			if(self.list_applis[count].Title in self.list_Truths):
 				title=self.list_applis[count].Title
-			#	exist=True
 			elif(self.list_applis[count].id in self.translation):
 				title=self.translation[self.list_applis[count].id]
-			#	exist=True
 
 			if(title in self.list_Truths):
 				exist=True
@@ -1211,7 +838,7 @@ class Model:
 			if(exist):
 				res=self.list_Truths[title]
 				comp=self.list_applis[count].getComparision(res)
-				tested.append(comp["structure"][0])
+				tested.append(comp[settings.DataSettings.structure][0])
 				structure[0].append([curr[0],self.colors[3]])
 				structure[1].append([curr[1],self.colors[tested[0]]])
 			else:
@@ -1237,70 +864,70 @@ class Model:
 		result = application.application()
 		result.name = folder
 		notification_perm=False
-		filery=False #should the results be saved in a file?
+		SaveInFile=False #should the results be saved in a file?
 			#save, if aspect is detected, the pathfile, the name of the application and the line that raised the flag
 
-		if filery==True:
+		if SaveInFile==True:
 			#TODO: make name generic
-			fileRew=open(settings.AnalysisFileNames.RewardedAd, "a+", encoding="utf-8")
-			fileCon = open(settings.AnalysisFileNames.ConsummableMicrotransaction, "a+", encoding="utf-8")
-			filePerm=open(settings.AnalysisFileNames.PermanentMicrotransaction, "a+", encoding="utf-8")
-			fileInterOne=open(settings.AnalysisFileNames.IntersitialAds, "a+", encoding="utf-8")
-			fileInterTwo=open(settings.AnalysisFileNames.InterstitialAdsTwo, "a+", encoding="utf-8")
-			fileIAP = open(settings.AnalysisFileNames.InAppPurchase, "a+", encoding="utf-8")
-			fileLeader=open(settings.AnalysisFileNames.Leaderboard,"a+",encoding="utf-8")
-			fileRemoveAds=open(settings.AnalysisFileNames.RemoveAds,"a+",encoding="utf-8")
+			fileRew=open(settings.AnalysisInspectionFileNames.RewardedAd, "a+", encoding="utf-8")
+			fileCon = open(settings.AnalysisInspectionFileNames.ConsummableMicrotransaction, "a+", encoding="utf-8")
+			filePerm=open(settings.AnalysisInspectionFileNames.PermanentMicrotransaction, "a+", encoding="utf-8")
+			fileInterOne=open(settings.AnalysisInspectionFileNames.IntersitialAds, "a+", encoding="utf-8")
+			fileInterTwo=open(settings.AnalysisInspectionFileNames.InterstitialAdsTwo, "a+", encoding="utf-8")
+			fileIAP = open(settings.AnalysisInspectionFileNames.InAppPurchase, "a+", encoding="utf-8")
+			fileLeader=open(settings.AnalysisInspectionFileNames.Leaderboard, "a+", encoding="utf-8")
+			fileRemoveAds=open(settings.AnalysisInspectionFileNames.RemoveAds, "a+", encoding="utf-8")
 
-			fileTestOne=open(settings.AnalysisFileNames.fileTestOne, "a+", encoding="utf-8")
-			fileTestTwo=open(settings.AnalysisFileNames.fileTestTwo, "a+", encoding="utf-8")
-			fileTestThree=open(settings.AnalysisFileNames.fileTestThree, "a+", encoding="utf-8")
-			fileTestFour=open(settings.AnalysisFileNames.fileTestFour, "a+", encoding="utf-8")
-			fileTestFive=open(settings.AnalysisFileNames.fileTestFive, "a+", encoding="utf-8")
-			fileTestSix=open(settings.AnalysisFileNames.fileTestSix, "a+", encoding="utf-8")
-			fileTestSeven=open(settings.AnalysisFileNames.fileTestSeven, "a+", encoding="utf-8")
-			fileTestEight=open(settings.AnalysisFileNames.fileTestEight, "a+", encoding="utf-8")
-			fileTestOneBad = open(settings.AnalysisFileNames.fileTestOneBad, "a+", encoding="utf-8")
-			fileTestTwoBad  = open(settings.AnalysisFileNames.fileTestTwoBad, "a+", encoding="utf-8")
-			fileTestThreeBad  = open(settings.AnalysisFileNames.fileTestThreeBad, "a+", encoding="utf-8")
-			fileTestFourBad  = open(settings.AnalysisFileNames.fileTestFourBad, "a+", encoding="utf-8")
-			fileTestFiveBad  = open(settings.AnalysisFileNames.fileTestFiveBad, "a+", encoding="utf-8")
-			fileTestSixBad  = open(settings.AnalysisFileNames.fileTestSixBad, "a+", encoding="utf-8")
-			fileTestSevenBad  = open(settings.AnalysisFileNames.fileTestSevenBad, "a+", encoding="utf-8")
-			fileTestEightBad  = open(settings.AnalysisFileNames.fileTestEightBad, "a+", encoding="utf-8")
+			fileTestOne=open(settings.AnalysisInspectionFileNames.fileTestOne, "a+", encoding="utf-8")
+			fileTestTwo=open(settings.AnalysisInspectionFileNames.fileTestTwo, "a+", encoding="utf-8")
+			fileTestThree=open(settings.AnalysisInspectionFileNames.fileTestThree, "a+", encoding="utf-8")
+			fileTestFour=open(settings.AnalysisInspectionFileNames.fileTestFour, "a+", encoding="utf-8")
+			fileTestFive=open(settings.AnalysisInspectionFileNames.fileTestFive, "a+", encoding="utf-8")
+			fileTestSix=open(settings.AnalysisInspectionFileNames.fileTestSix, "a+", encoding="utf-8")
+			fileTestSeven=open(settings.AnalysisInspectionFileNames.fileTestSeven, "a+", encoding="utf-8")
+			fileTestEight=open(settings.AnalysisInspectionFileNames.fileTestEight, "a+", encoding="utf-8")
+			fileTestOneBad = open(settings.AnalysisInspectionFileNames.fileTestOneBad, "a+", encoding="utf-8")
+			fileTestTwoBad  = open(settings.AnalysisInspectionFileNames.fileTestTwoBad, "a+", encoding="utf-8")
+			fileTestThreeBad  = open(settings.AnalysisInspectionFileNames.fileTestThreeBad, "a+", encoding="utf-8")
+			fileTestFourBad  = open(settings.AnalysisInspectionFileNames.fileTestFourBad, "a+", encoding="utf-8")
+			fileTestFiveBad  = open(settings.AnalysisInspectionFileNames.fileTestFiveBad, "a+", encoding="utf-8")
+			fileTestSixBad  = open(settings.AnalysisInspectionFileNames.fileTestSixBad, "a+", encoding="utf-8")
+			fileTestSevenBad  = open(settings.AnalysisInspectionFileNames.fileTestSevenBad, "a+", encoding="utf-8")
+			fileTestEightBad  = open(settings.AnalysisInspectionFileNames.fileTestEightBad, "a+", encoding="utf-8")
 
-			fileTestOneb =open(settings.AnalysisFileNames.fileTestOneb, "a+", encoding="utf-8")
-			fileTestTwob =open(settings.AnalysisFileNames.fileTestTwob, "a+", encoding="utf-8")
-			fileTestThreeb =open(settings.AnalysisFileNames.fileTestThreeb, "a+", encoding="utf-8")
-			fileTestFourb =open(settings.AnalysisFileNames.fileTestFourb, "a+", encoding="utf-8")
-			fileTestFiveb =open(settings.AnalysisFileNames.fileTestFiveb, "a+", encoding="utf-8")
-			fileTestSixb =open(settings.AnalysisFileNames.fileTestSixb, "a+", encoding="utf-8")
-			fileTestSevenb =open(settings.AnalysisFileNames.fileTestSevenb, "a+", encoding="utf-8")
-			fileTestEightb =open(settings.AnalysisFileNames.fileTestEightb, "a+", encoding="utf-8")
-			fileTestOnebBad =open(settings.AnalysisFileNames.fileTestOnebBad, "a+", encoding="utf-8")
-			fileTestTwobBad =open(settings.AnalysisFileNames.fileTestTwobBad, "a+", encoding="utf-8")
-			fileTestThreebBad =open(settings.AnalysisFileNames.fileTestThreebBad, "a+", encoding="utf-8")
-			fileTestFourbBad =open(settings.AnalysisFileNames.fileTestFourbBad, "a+", encoding="utf-8")
-			fileTestFivebBad =open(settings.AnalysisFileNames.fileTestFivebBad, "a+", encoding="utf-8")
-			fileTestSixbBad =open(settings.AnalysisFileNames.fileTestSixbBad, "a+", encoding="utf-8")
-			fileTestSevenbBad =open(settings.AnalysisFileNames.fileTestSevenbBad, "a+", encoding="utf-8")
-			fileTestEightbBad =open(settings.AnalysisFileNames.fileTestEightbBad, "a+", encoding="utf-8")
+			fileTestOneb =open(settings.AnalysisInspectionFileNames.fileTestOneb, "a+", encoding="utf-8")
+			fileTestTwob =open(settings.AnalysisInspectionFileNames.fileTestTwob, "a+", encoding="utf-8")
+			fileTestThreeb =open(settings.AnalysisInspectionFileNames.fileTestThreeb, "a+", encoding="utf-8")
+			fileTestFourb =open(settings.AnalysisInspectionFileNames.fileTestFourb, "a+", encoding="utf-8")
+			fileTestFiveb =open(settings.AnalysisInspectionFileNames.fileTestFiveb, "a+", encoding="utf-8")
+			fileTestSixb =open(settings.AnalysisInspectionFileNames.fileTestSixb, "a+", encoding="utf-8")
+			fileTestSevenb =open(settings.AnalysisInspectionFileNames.fileTestSevenb, "a+", encoding="utf-8")
+			fileTestEightb =open(settings.AnalysisInspectionFileNames.fileTestEightb, "a+", encoding="utf-8")
+			fileTestOnebBad =open(settings.AnalysisInspectionFileNames.fileTestOnebBad, "a+", encoding="utf-8")
+			fileTestTwobBad =open(settings.AnalysisInspectionFileNames.fileTestTwobBad, "a+", encoding="utf-8")
+			fileTestThreebBad =open(settings.AnalysisInspectionFileNames.fileTestThreebBad, "a+", encoding="utf-8")
+			fileTestFourbBad =open(settings.AnalysisInspectionFileNames.fileTestFourbBad, "a+", encoding="utf-8")
+			fileTestFivebBad =open(settings.AnalysisInspectionFileNames.fileTestFivebBad, "a+", encoding="utf-8")
+			fileTestSixbBad =open(settings.AnalysisInspectionFileNames.fileTestSixbBad, "a+", encoding="utf-8")
+			fileTestSevenbBad =open(settings.AnalysisInspectionFileNames.fileTestSevenbBad, "a+", encoding="utf-8")
+			fileTestEightbBad =open(settings.AnalysisInspectionFileNames.fileTestEightbBad, "a+", encoding="utf-8")
 
-			fileTestOnec =open(settings.AnalysisFileNames.fileTestOnec, "a+", encoding="utf-8")
-			fileTestTwoc =open(settings.AnalysisFileNames.fileTestTwoc, "a+", encoding="utf-8")
-			fileTestThreec =open(settings.AnalysisFileNames.fileTestThreec, "a+", encoding="utf-8")
-			fileTestFourc =open(settings.AnalysisFileNames.fileTestFourbc, "a+", encoding="utf-8")
-			fileTestFivec =open(settings.AnalysisFileNames.fileTestFivec, "a+", encoding="utf-8")
-			fileTestSixc =open(settings.AnalysisFileNames.fileTestSixc, "a+", encoding="utf-8")
-			fileTestSevenc =open(settings.AnalysisFileNames.fileTestSevenc, "a+", encoding="utf-8")
-			fileTestEightc =open(settings.AnalysisFileNames.fileTestEightc, "a+", encoding="utf-8")
-			fileTestOnecBad =open(settings.AnalysisFileNames.fileTestOnecBad, "a+", encoding="utf-8")
-			fileTestTwocBad =open(settings.AnalysisFileNames.fileTestTwocBad, "a+", encoding="utf-8")
-			fileTestThreecBad =open(settings.AnalysisFileNames.fileTestThreecBad, "a+", encoding="utf-8")
-			fileTestFourcBad =open(settings.AnalysisFileNames.fileTestFourcBad, "a+", encoding="utf-8")
-			fileTestFivecBad =open(settings.AnalysisFileNames.fileTestFivecBad, "a+", encoding="utf-8")
-			fileTestSixcBad =open(settings.AnalysisFileNames.fileTestSixcBad, "a+", encoding="utf-8")
-			fileTestSevencBad =open(settings.AnalysisFileNames.fileTestSevencBad, "a+", encoding="utf-8")
-			fileTestEightcBad =open(settings.AnalysisFileNames.fileTestEightcBad, "a+", encoding="utf-8")
+			fileTestOnec =open(settings.AnalysisInspectionFileNames.fileTestOnec, "a+", encoding="utf-8")
+			fileTestTwoc =open(settings.AnalysisInspectionFileNames.fileTestTwoc, "a+", encoding="utf-8")
+			fileTestThreec =open(settings.AnalysisInspectionFileNames.fileTestThreec, "a+", encoding="utf-8")
+			fileTestFourc =open(settings.AnalysisInspectionFileNames.fileTestFourbc, "a+", encoding="utf-8")
+			fileTestFivec =open(settings.AnalysisInspectionFileNames.fileTestFivec, "a+", encoding="utf-8")
+			fileTestSixc =open(settings.AnalysisInspectionFileNames.fileTestSixc, "a+", encoding="utf-8")
+			fileTestSevenc =open(settings.AnalysisInspectionFileNames.fileTestSevenc, "a+", encoding="utf-8")
+			fileTestEightc =open(settings.AnalysisInspectionFileNames.fileTestEightc, "a+", encoding="utf-8")
+			fileTestOnecBad =open(settings.AnalysisInspectionFileNames.fileTestOnecBad, "a+", encoding="utf-8")
+			fileTestTwocBad =open(settings.AnalysisInspectionFileNames.fileTestTwocBad, "a+", encoding="utf-8")
+			fileTestThreecBad =open(settings.AnalysisInspectionFileNames.fileTestThreecBad, "a+", encoding="utf-8")
+			fileTestFourcBad =open(settings.AnalysisInspectionFileNames.fileTestFourcBad, "a+", encoding="utf-8")
+			fileTestFivecBad =open(settings.AnalysisInspectionFileNames.fileTestFivecBad, "a+", encoding="utf-8")
+			fileTestSixcBad =open(settings.AnalysisInspectionFileNames.fileTestSixcBad, "a+", encoding="utf-8")
+			fileTestSevencBad =open(settings.AnalysisInspectionFileNames.fileTestSevencBad, "a+", encoding="utf-8")
+			fileTestEightcBad =open(settings.AnalysisInspectionFileNames.fileTestEightcBad, "a+", encoding="utf-8")
 
 		if(jadx): #set the relevant file paths for apps decompiled with Jadx
 			if (linux):
@@ -1322,74 +949,30 @@ class Model:
 				unpackExtension = settings.DexLocationInfo.Windows.unpackExtension
 
 		# get app ID
-		#TODO: check
 		if(os.path.exists((folder+manExtension))):
-		#try:
 			manifest = open(folder + manExtension,encoding='utf8')
 			man=manifest.read()
 			position_first = man.find("package=\"") + 9
 			position_last = man.find("\"", position_first)
 			result.id = man[position_first:position_last]
-			#TODO: check this thing
-			main = "../pattern_finder_code/subscription/"
-			included = open((main + "include.txt"), "a", encoding="utf-8")
-			excluded = open((main + "exclude.txt"), "a", encoding="utf-8")
-			other = Model.getOtherApp(self, result)
-			if other is not None:
-				if (other.subIAP):
-					included.write(result.id+"\n")
-				else:
-					excluded.write(result.id+"\n")
-			if ("android.permission.POST_NOTIFICATIONS" in man):
-				pppp=0
-				#included.write(result.id + "\n")
-				#print("yup for:",result.id)
-			else:
-				pppp=0
-				#print("Nope for:",result.id)
-				#excluded.write(result.id+"\n")
-
 			manifest.close()
-		#except:
-			#print("problem with filing")
-		#try:
-			#print(result.id)	#get app id
 			if(len(result.id)>1):
 				GetStoreInfo(result)
 		else:
 			print(result.id,"ID couldn't be retrieved")
 
-		FCM_pos=False
-		not_pos=False
 		if(os.path.exists(folder+manExtension)):
-			#TODO: deal with this. remove?
 			with open(folder+manExtension,encoding="cp437") as manFile:
 				man = manFile.read()
-				if notif_m in man:
-					not_pos=True
-				elif (notif_1 in man) or (notif_2 in man) or(notif_3 in man) or (notif_4 in man):
-					not_pos=True
-				if (notif_1 in man) and (notif_2 in man) and (notif_3 in man) and (notif_4 in man):
-					fcm=True
-					#result.push_notification=True
-				if "onMessageReceived" not in man and not_pos==True:
-					result.pushFCM=True
-				if ( ("android.permission.POST_NOTIFICATIONS" in man)):
-				#if ("android.permission.POST_NOTIFICATIONS" in man):
-					#result.push_notification=False
+				if ( settings.AnalysisPatterns.NotificationPermission in man):
 					result.push_notification = True
 					result.NotifPerm=True
-					notification_perm=True
-				#result.push_notification=True
-			### if "privacy" in man:
-			### 	result.PrivacyPolicy=True
-			#print("what? exist?")
 			manifest.close()
 
 		other = Model.getOtherApp(self, result)
 		filing=False
-		#TODO: fix
 		if other is not None:
+			#what is being tested in each group
 			checkTest1 = (other.push_notification)
 			checkTest2=(other.interstitialAds)
 			checkTest3=(other.subIAP)
@@ -1397,313 +980,235 @@ class Model:
 			filing=False
 
 		for (root, dirs, files) in os.walk((folder + decExtension), topdown=True):
-		#for (root, dirs, files) in os.walk((folder + "/comStuff"), topdown=True):
 			for filer in files:
 				if(linux): #linux environment
 					checking = root + "/" + filer
 					checking2=checking.lower()
 				else:
 					checking = root + "\\" + filer
-				#if(filer=='strings.xml'):
-				#TODO: make exclusion generic (in otherfile?)
-				if(filer.endswith('.java')):# and not ("google" in checking2) and not("applovin" in checking2) and not ("ironsource" in checking2) and not ("vungle" in checking2) and not ("pangle" in checking2) and not ("ads" in checking2)):
-				#mustcheck=exclude.search(checking)
-				#alsocheck=ugh.search(checking)
-
-				#if(True):# and (not mustcheck)):# and (not alsocheck)):
+				if(filer.endswith(settings.AnalysisSettings.FileExtension) and (not checking2 in settings.AnalysisSettings.mainExclusion)):
 					file_one = open(checking, encoding="cp437")
-					line=file_one.read()
-					#lines=file_one.readlines()
-					#for line in lines:
-						# if (not ("@" in line)):
-						# 	defi = line.split(" ")
-						# 	definition = defi[-1]
-						# 	if (len(definition) > 3):
-						# 		line = definition
-						# else:
-						# 	continue
+
+					if(settings.AnalysisSettings.LineByLine):
+						line=file_one.readlines()
+					else:
+						line = file_one.read()
 					#TODO: check this
-					if (not result.test1) or filery:
+
+					if (not result.test1) or SaveInFile:
 						if test_one.search(line):
 							result.test1 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
-									#fileTestOne.write(result.Title + context + " in " + checking + "\n")
 									fileTestOne.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestOneBad.write(result.Title + " in " + checking + "\n")
 
-					if (not result.test2) or filery:
+					if (not result.test2) or SaveInFile:
 						if test_two.search(line):
 							result.test2 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestTwo.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestTwoBad.write(result.Title + " in " + checking + "\n")
 
-								#fileTestTwo.write(result.Title + "=test2=" + line + " in " + checking + "\n")
-
-					if (not result.test3) or filery:
+					if (not result.test3) or SaveInFile:
 						if test_three.search(line):
 							result.test3 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestThree.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestThreeBad.write(result.Title + " in " + checking + "\n")
-								#fileTestThree.write(result.Title + "=test3=" + line + " in " + checking + "\n")
 
-					if (not result.test4) or filery:
+					if (not result.test4) or SaveInFile:
 						if test_four.search(line):
 							result.test4 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestFour.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestFourBad.write(result.Title + " in " + checking + "\n")
-								#fileTestFour.write(result.Title + "=test4=" + line + " in " + checking + "\n")
 
-					if (not result.test5) or filery:
+					if (not result.test5) or SaveInFile:
 						if test_five.search(line):
 							result.test5 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestFive.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestFiveBad.write(result.Title + " in " + checking + "\n")
-								#fileTestFive.write(result.Title + "=test5=" + line + " in " + checking + "\n")
 
-					if (not result.test6) or filery:
+					if (not result.test6) or SaveInFile:
 						if test_six.search(line):
 							result.test6 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestSix.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestSixBad.write(result.Title + " in " + checking + "\n")
-								#fileTestSix.write(result.Title + "=test6=" + line + " in " + checking + "\n")
 
-					if (not result.test7) or filery:
+					if (not result.test7) or SaveInFile:
 						if test_seven.search(line):
 							result.test7 = True
 							if (filing == True):
-							#	other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestSeven.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestSevenBad.write(result.Title + " in " + checking + "\n")
-									#fileTestSeven.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test8) or filery:
+					if (not result.test8) or SaveInFile:
 						if test_eight.search(line):
 							result.test8 = True
 							if (filing == True):
-							#	other = Model.getOtherApp(self, result)
 								if (checkTest1==True):
 									fileTestEight.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestEightBad.write(result.Title + " in " + checking + "\n")
 
-				# if(filer.endswith('.java') and ("billing" in checking2) and not ("google" in checking2)):#and result.NotifPerm==True):
-					# file_one = open(checking, encoding="cp437")
-					# line = file_one.read()
-					if (not result.test9) or filery:
+					if (not result.test9) or SaveInFile:
 						if test_nine.search(line):
 							result.test9 = True
 							if (filing == True):
-							#	other = Model.getOtherApp(self, result)
 								if(checkTest2==True):
-								#if (other.push_notification == True):
 									fileTestOneb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestOnebBad.write(result.Title + " in " + checking + "\n")
-								#fileTestOneb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test10) or filery:
+					if (not result.test10) or SaveInFile:
 						if test_ten.search(line):
 							result.test10 = True
 							if (filing == True):
-							#	other = Model.getOtherApp(self, result)
 								#if (other.push_notification == True):
 								if (checkTest2 == True):
 									fileTestTwob.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestTwobBad.write(result.Title + " in " + checking + "\n")
-								#fileTestTwob.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test11) or filery:
+					if (not result.test11) or SaveInFile:
 						if test_eleven.search(line):
 							result.test11 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestThreeb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestThreebBad.write(result.Title + " in " + checking + "\n")
-								#fileTestThreeb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test12) or filery:
+					if (not result.test12) or SaveInFile:
 						if test_twelve.search(line):
 							result.test12 = True
 							if (filing == True):
-							#	other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestFourb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestFourbBad.write(result.Title + " in " + checking + "\n")
-								#fileTestFourb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test13) or filery:
+					if (not result.test13) or SaveInFile:
 						if test_thirteen.search(line):
 							result.test13 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestFiveb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestFivebBad.write(result.Title + " in " + checking + "\n")
-								#fileTestFiveb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test14) or filery:
+					if (not result.test14) or SaveInFile:
 						if test_fourteen.search(line):
 							result.test14 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
-								#if (checkTest2 == True):
 								if (checkTest2 == True):
 									fileTestSixb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestSixbBad.write(result.Title + " in " + checking + "\n")
-								#fileTestSixb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test15) or filery:
+					if (not result.test15) or SaveInFile:
 						if test_fifteen.search(line):
 							result.test15 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestSevenb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestSevenbBad.write(result.Title + " in " + checking + "\n")
-								#fileTestSevenb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-					if (not result.test16) or filery:
+					if (not result.test16) or SaveInFile:
 						if test_sixteen.search(line):
 							result.test16 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestEightb.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestEightbBad.write(result.Title + " in " + checking + "\n")
 								fileTestEightb.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 
-						if (not result.test17) or filery:
-							if test_seventeen.search(line):
-								#fileTestOnec.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-								result.push_notification = True
-								if (filing == True):
-					#				context = getContext(enumerate, context_one)
-									#other = Model.getOtherApp(self, result)
-									if (checkTest3 == True):
-									#if (other.push_notification == True):
-										fileTestOnec.write(result.Title + " in " + checking + "\n")
-									else:
-										fileTestOnecBad.write(result.Title + " in " + checking + "\n")
-
-						if (not result.test18) or filery:
-							if test_eigteen.search(line):
-								#fileTestTwoc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
-								result.push_notification = True
-								if (filing == True):
-							#		context = getContext(enumerate, context_one)
-									#other = Model.getOtherApp(self, result)
-									if (checkTest3 == True):
-									#if (other.push_notification == True):
-										fileTestTwoc.write(result.Title + " in " + checking + "\n")
-									else:
-										fileTestTwocBad.write(result.Title + " in " + checking + "\n")
-
-					if (not result.test19) or filery:
-						if test_nineteen.search(line):
-							#fileTestThreec.write(result.Title + "=test7=" + line + " in " + checking + "\n")
+					if (not result.test17) or SaveInFile:
+						if test_seventeen.search(line):
 							result.push_notification = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest3 == True):
-								#if (other.push_notification == True):
+									fileTestOnec.write(result.Title + " in " + checking + "\n")
+								else:
+									fileTestOnecBad.write(result.Title + " in " + checking + "\n")
+
+					if (not result.test18) or SaveInFile:
+						if test_eigteen.search(line):
+							result.push_notification = True
+							if (filing == True):
+								if (checkTest3 == True):
+									fileTestTwoc.write(result.Title + " in " + checking + "\n")
+								else:
+									fileTestTwocBad.write(result.Title + " in " + checking + "\n")
+
+					if (not result.test19) or SaveInFile:
+						if test_nineteen.search(line):
+							result.push_notification = True
+							if (filing == True):
+								if (checkTest3 == True):
 									fileTestThreec.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestThreecBad.write(result.Title + " in " + checking + "\n")
 
-					if (not result.test20) or filery:
+					if (not result.test20) or SaveInFile:
 						if test_twenty.search(line):
-							#fileTestFourc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 							result.test20 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestFourc.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestFourcBad.write(result.Title + " in " + checking + "\n")
 
-					if (not result.test21) or filery:
+					if (not result.test21) or SaveInFile:
 						if test_twentyone.search(line):
-							#fileTestFivec.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 							result.test21 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest2 == True):
-								#if (other.push_notification == True):
 									fileTestFivec.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestFivecBad.write(result.Title + " in " + checking + "\n")
 
-					if (not result.test22) or filery:
+					if (not result.test22) or SaveInFile:
 						if test_twentytwo.search(line):
-							#fileTestSixc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 							result.test22 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest3 == True):
-								#if (other.push_notification == True):
 									fileTestSixc.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestSixcBad.write(result.Title + " in " + checking + "\n")
 
-					if (not result.test23) or filery:
+					if (not result.test23) or SaveInFile:
 						if test_twentrythree.search(line):
-							#fileTestSevenc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 							result.test23 = True
 							if(filing==True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest3 == True):
-								#if (other.push_notification == True):
 									fileTestSevenc.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestSevencBad.write(result.Title + " in " + checking + "\n")
 
-					if (not result.test24) or filery:
+					if (not result.test24) or SaveInFile:
 						if test_twentyfour.search(line):
-							#fileTestEightc.write(result.Title + "=test7=" + line + " in " + checking + "\n")
 							result.test24 = True
 							if (filing == True):
-								#other = Model.getOtherApp(self, result)
 								if (checkTest3 == True):
-								#if (other.push_notification == True):
 									fileTestEightc.write(result.Title + " in " + checking + "\n")
 								else:
 									fileTestEightcBad.write(result.Title + " in " + checking + "\n")
@@ -1711,18 +1216,14 @@ class Model:
 					file_one.close()
 
 				file_done = file_done + 1
-				#print(file_done)
 
 				global threshold
 				curr=(file_done/file_count)*100
 				if(curr>threshold):
 					print(str(threshold)+"%")
 					threshold=threshold+1
-				#print(str(round(file_done/file_count,1))+"\n")
-				#if(round(file_done/file_count,1)%0.1==0):
-				#	print("go!")
 
-		if filery==True:
+		if SaveInFile==True:
 			fileRew.close()
 			fileCon.close()
 			filePerm.close()
@@ -1810,7 +1311,7 @@ class Model:
 
 		return result
 
-
+	#deprecated, use analyse_allT instead
 	def analyse_all(self,folder):
 		"""
 		analyse all apps in the folder
@@ -1818,7 +1319,6 @@ class Model:
 		:return: nothing
 		"""
 		for appsDir in os.listdir(folder):
-			#applicationers=application.application()
 			path=folder+appsDir
 			appli= Model.analyse_single(path, 0)
 			self.list_applis.append(appli)
@@ -1833,32 +1333,34 @@ class Model:
 		global jadx
 		if(linux):
 			if(jadx):
-				decExtension = "/sources/com"
-				#decExtension = "/comStuff"
-				#unpackExtension="/resources"
+				decExtension = settings.JadxLocationInfo.Linux.sourceCode
+				unpackExtension=settings.JadxLocationInfo.Linux.Resources
 			else:
-				decExtension = "/decompiled"
+				decExtension = settings.DexLocationInfo.Linux.sourceCode
+				unpackExtension = settings.DexLocationInfo.Linux.Resources
 		else:
 			if(jadx):
-				#decExtension = "\\sources"
-				decExtension = "\\classes"
+				decExtension = settings.JadxLocationInfo.Windows.sourceCode
+				unpackExtension = settings.JadxLocationInfo.Windows.Resources
 			else:
-				decExtension = "\\decompiled"
+				decExtension = settings.DexLocationInfo.Windows.sourceCode
+				unpackExtension = settings.DexLocationInfo.Windows.Resources
+
 		global file_count
 		for dirs in os.listdir(folder):
 			#TODO: better names
-			for (heh, hoh, files) in os.walk((folder + dirs + decExtension), topdown=True):
+			for (root, dir, files) in os.walk((folder + dirs + decExtension), topdown=True):
 				file_count = file_count + len(files)
 		print("counting done",file_count)
 
 		ts=time.time()
-		#TODO: better names
 		with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-			for gFolder in os.listdir(folder):
-				path=folder+gFolder
+			for appFolder in os.listdir(folder):
+				path=folder+appFolder
 				tasks.append(executor.submit(Model.analyse_single, self,path,linux))
 			for future in as_completed(tasks):
 				self.list_applis.append(future.result())
+
 		ts_end=time.time()
 		time_total=ts_end-ts
 		print("time start:",ts)
@@ -1873,32 +1375,31 @@ class Model:
 		results are written in the "separated" folder
 		:return: nothing
 		"""
-		reals_three = Truths_final.Truth_final()
-		#TODO: make names generic and better
-		reals_three.loadTruth_final("datasets/donne_vrai_phase_fin_whatC.xlsx")
-		final_Truth = reals_three.getTruths_final()
+		Dataset = Truths_final.Truth_final()
+		Dataset.loadTruth_final(settings.Separation.Dataset)
+
+		AppsInfo = Dataset.getTruths_final()
 		a=0
-		delme=open("separated/delme.txt","a",encoding="utf-8")
-		ugh=open("decompiled_apps_ids","r")
-		applicationsCheck=ugh.readlines()
-		gah=[]
-		for fu in applicationsCheck:
-			gah.append(fu.strip())
-		main="../pattern_finder_code/notification2/"
-		included = open((main+"include.txt"), "w", encoding="utf-8")
-		excluded = open((main+"exclude.txt"), "w", encoding="utf-8")
-		for dirs in final_Truth:
-			app=final_Truth[dirs]
+		AppIDs=open(settings.Separation.DecompiledAppsID,"r")
+		applicationsCheck=AppIDs.readlines()
+
+		strippedIDs=[]
+		for ID in applicationsCheck:
+			strippedIDs.append(ID.strip())
+
+		main=settings.Separation.OutputFolder
+		included = open((main+settings.Separation.includeFileName), "w", encoding="utf-8")
+		excluded = open((main+settings.Separation.excludeFileName), "w", encoding="utf-8")
+		for dirs in AppsInfo:
+			app=AppsInfo[dirs]
 			if(dirs in self.translation_name_to_id):
 				app.id=self.translation_name_to_id[dirs]
-				print(app.id+","+str(app.version))
-			if(app.id in gah):
+			if(app.id in strippedIDs):
 				if (app.subIAP):
 					included.write(app.id + "\n")
 				else:
 					excluded.write(app.id + "\n")
 				a=a+1
-		delme.close()
 		included.close()
 		excluded.close()
 		print("number treated=",a)
