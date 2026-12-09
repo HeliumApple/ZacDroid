@@ -102,7 +102,7 @@ def GetStoreInfo(application):
 			application.iap_maxPrice = float(maxprice)
 		else:
 			application.iap_maxPrice = application.iap_minPrice
-	privacy_policy = infos["privacyPolicy"]
+	privacy_policy = infos[settings.googlePlayScrapperSettings.privacy]
 	if(privacy_policy is not None):
 		if (len(privacy_policy) > 0):
 			application.PrivacyPolicy = True
@@ -128,7 +128,7 @@ file_count=0
 file_done=0
 threshold=0
 
-jadx = True
+jadx = settings.appSettings.jadx
 
 @contextmanager
 def loguru_disable(name):
@@ -139,39 +139,6 @@ def loguru_disable(name):
         yield
     finally:
         loguru.logger.enable(name)
-
-
-# @loguru_disable("androguard")
-# def test(name):
-# 	q, w, es = AnalyzeAPK(name)
-# 	return q, w, es
-
-#(change if required) interstitial ads
-
-#format for this one: precision/recall, shown below the pattern
-# test1="onInterstitialDisplayed" #Facebook audience network
-# #1.0/0.099
-# test2="InterstitialAd.load" #google
-# #0.71/1.0
-# test3="ShowInterstitialAd" #unity(ish? from google?)
-# #0.868/0.831
-# test4="MaxInterstitialAd" #applovin
-# #0.922/0.831
-# test5="showInterstitial" #ironsource
-# #0.676/1.0
-# test6="import com.vungle.ads.InterstitialAd" #vungle
-# #0.808/0.296
-# test7="getmaxadcount"
-# #0.921/0.817
-# test8="getmaxpreloadedadcount"
-# #0.921/0.817
-
-sku_pattern = re.compile(r'["\']([\w\d._-]+)["\']')  # matches strings
-subs_type_pattern_sku = re.compile(r'BillingClient\.SkuType\.SUBS|"subs"')
-inapp_type_pattern_sku = re.compile(r'BillingClient\.SkuType\.INAPP|"inapp"')
-consume_pattern_sku = re.compile(r'consumeAsync\s*\(')
-persist_pattern_sku = re.compile(r'putBoolean|putString|save|prefs\.edit\(\)')
-
 
 test1=settings.AnalysisPatterns.test1
 test2=settings.AnalysisPatterns.test2
@@ -241,9 +208,9 @@ class Model:
 
 	"""dictionary indicating the colors to be used in the graphic output depending on the value"""
 	colors={
-		False:"red",
-		True:"green",
-		3:"#fff" #others
+		False:settings.UISettings.wrong,
+		True:settings.UISettings.good,
+		3:settings.UISettings.neutral #others
 	}
 
 
@@ -352,21 +319,6 @@ class Model:
 
 
 		return social
-
-	def calcPrecision(self,resultat):
-		if(resultat[1]+resultat[3]==0):
-			precision=-1
-		else:
-			precision= resultat[1] / (resultat[1] + resultat[3])
-		return precision
-
-	def calcRappel(self,resultats):
-		if (resultats[1] + resultats[2] == 0):
-			rappel = -1
-		else:
-			rappel = resultats[1] / (resultats[1] + resultats[2])
-		return rappel
-
 
 	def get_data_export(self):
 		"""
@@ -741,6 +693,7 @@ class Model:
 		return test
 
 	def getAds_Test(self):
+		#TODO: adapt this to other categories
 		tempo=application.application() #empty app, for amount of stuff in categories
 		ads=[]
 		for a in range(0,len(tempo.getData()[settings.DataSettings.ads])):

@@ -3,6 +3,8 @@ import application
 
 import re
 
+from settings import DatabaseSettings as Data
+
 def detective(content,comparators):
 	content_low=content.lower()
 	for a in comparators:
@@ -21,127 +23,116 @@ class Truth_final:
 	tempoAll=[]
 
 	def checkConsummable(self,data,count):
-		check = data["Q3.8"][count]#microtransaction
+		check = data[Data.MicrotransactionName][count]#microtransaction
 		if (isinstance(check, str)):
-			return detective(check,['Biens non durables','Monnaie','Items aléatoires'])
+			return detective(check,Data.ConsummableMicrotransactionChecks)
 		else:
 			return False
 
 	def getYearPub(self,data,count):
-		check=data["Q2.5_5"][count]
+		check=data[Data.YearPubName][count]
 		return check.strip()
 
 	def checkPermanent(self,data,count):
-		check = data["Q3.8"][count]
+		check = data[Data.MicrotransactionName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,',check)
-			return detective(check,['Biens durables','Vente de chapitres ou de sections de jeu','Retrait des publicités'])
+			return detective(check,Data.PermanentMicrotransactionChecks)
 		else:
 			return False
 
 	def checkSub(self,data,count):
-		check=data["Q3.8"][count]
+		check=data[Data.MicrotransactionName][count]
 		if (isinstance(check, str)):
-			checker = re.split(', | \n |,',check)
-			#checker = re.split(' ', check) #TODO: fix this
-			#check=check.replace("Abonnement de type Season Pass","")
-			#print(check, data["Q2.2_1"][count])
-			tempo=detective(check,['permettant'])
-			#print(data["Q2.2_1"][count],tempo)
-			#ugh=detective(check,['season'])
-			#if ugh:
-			#	tempo=False
-			#return tempo
-			return detective(check,['abonnement'])
+			return detective(check,Data.SubMicrotransactionChecks)
 		else:
 			return False
 
 
 	def checkRewarded(self,data,count):
-		check=data["Q4.3"][count]
+		check=data[Data.AdName][count]
 		if(isinstance(check,str)):
 			checker = re.split(', | \n |,',check)
-			return detective(check,['récompenses'])
+			return detective(check,Data.RewardedAdChecks)
 		else:
 			return False
 
 	def checkInterstitial(self,data,count):
-		check=data["Q4.3"][count]
+		check=data[Data.AdName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,',check)
-			return detective(check, ['interstitielle'])
+			return detective(check, Data.InterstitialAdChecks)
 		else:
 			return False
 
 	def checkNative(self,data,count):
-		check = data["Q4.3"][count]
+		check = data[Data.AdName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['intégrée'])
+			return detective(check, Data.NativeAdsChecks)
 		else:
 			return False
 
 	def checkOfferwall(self,data,count):
-		check = data["Q4.3"][count]
+		check = data[Data.AdName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['Mur d’offres'])
+			return detective(check, Data.OfferwallChecks)
 		else:
 			return False
 
 	def checkInteractiveAd(self,data,count):
-		check = data["Q4.3"][count]
+		check = data[Data.AdName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['interactive'])
+			return detective(check, Data.InteractiveAdChecks)
 		else:
 			return False
 
 	def checkNotification(self,data,count):
-		check = data["Q5.2"][count]
+		check = data[Data.MechanicName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['notifications'])
+			return detective(check, Data.notificationChecks)
 		else:
 			return False
 
 	def checkNotifPerm(self,data,count):
-		check = data["Q6.15"][count]
+		check = data[Data.notificationPermissionName][count]
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['notifications'])
+			return detective(check, Data.notificationPermissionChecks)
 		else:
 			return False
 
 
 	def checkLeaderboard(self,data,count):
-		check = data["Q5.5"][count]
+		check = data[Data.SocialMechanicsName][count]
 		#TODO:find what is the real error return
 		if(isinstance(check,str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['classement'])
+			return detective(check, Data.leaderboardChecks)
 		else:
 			return False
 
 	def checkDeveloper(self,data,count):
-		#print(data["Développeur"][count])
-		check=data["Q2.5_4"][count]
+		check=data[Data.devName][count]
 		return check
 
 	def checkRemoveAds(self,data,count):
-		check = data["Q3.8"][count]
+		check = data[Data.MicrotransactionName][count]
 		# TODO:find what is the real error return
 		if (isinstance(check, str)):
 			checker = re.split(', | \n |,', check)
-			return detective(check, ['Retrait des publicités'])
+			return detective(check, Data.removeAds)
 		else:
 			return False
 
 	def get_indicated_id(self,data,count):
-		tempo_more = data["Q2.3.1"][count]
+		tempo_more = data[Data.idName][count]
 		is_nan_more = (isinstance(tempo_more, str))
 		if is_nan_more:
-			url = data["Q2.3.1"][count].strip()
+			url = data[Data.idName][count].strip()
 			pos = url.find("id")
 			url = url[(pos + 3):]
 			end = url.find("&")
@@ -155,7 +146,6 @@ class Truth_final:
 
 	def time_converter(self,date):
 		if(len(date)>10):
-			#print(date)
 			tempo=date.split(' ')
 			days=tempo[0]
 			time=tempo[1]
@@ -180,29 +170,29 @@ class Truth_final:
 	def loadTruth_final(self,file):
 		print(file,"final")
 		#TODO:remove hard-coded value
-		data = pd.read_excel(io=file, sheet_name="Données (total)")
-		secondata=pd.read_excel(io=file,sheet_name="Sheet1")
+		data = pd.read_excel(io=file, sheet_name=Data.dataSheet)
+		secondata=pd.read_excel(io=file,sheet_name=Data.secondSheet)
 		seconddf=pd.DataFrame(secondata)
 		df=pd.DataFrame(data)
-		for count in range(len(df["Q2.2_1"])): #Titre de jeu (Android)
+		for count in range(len(df[Data.TitleName])): #Titre de jeu (Android)
 			#try:
 			app=application.application()
-			tempo = df["Q2.2_1"][count]
-			tempo2 = df["Q4.2"][count]
-			tempo3 = df["Q3.2"][count]
+			tempo = df[Data.TitleName][count]
+			tempo2 = df[Data.adPresence][count]
+			tempo3 = df[Data.status][count]
 			is_nan = (isinstance(tempo, str) and (isinstance(tempo2, str) or isinstance(tempo2, bool) or True) and isinstance(tempo3, str))
 			if is_nan:
-				if tempo3.lower()=="gratuit":
+				if tempo3.lower()==Data.statusFree:
 					app.gratuite=True
-				if tempo3.lower()=="payant":
+				if tempo3.lower()==Data.statusPaid:
 					app.gratuite=True
-			tempo_more = df["Q2.2_1"][count]
+			tempo_more = df[Data.TitleName][count]
 			is_nan_more = (isinstance(tempo_more, str))
 			if is_nan and app.gratuite:
-				app.name=df["Q2.2_1"][count].strip()
-				app.publicationYear=df["Q2.5_5"][count]#année publication
+				app.name=df[Data.TitleName][count].strip()
+				app.publicationYear=df[Data.YearPubName][count]#année publication
 				app.publicationYear=count
-				app.version=df["Q2.8_1"][count]#version testé
+				app.version=df[Data.VersionName][count]#version testé
 
 				app.consummableIAP = self.checkConsummable(df, count)
 				app.permanentIAP = self.checkPermanent(df,count)

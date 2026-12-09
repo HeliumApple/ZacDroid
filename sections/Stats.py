@@ -1,6 +1,8 @@
 import copy
 from tkinter import ttk
 
+from settings import stat as felix
+
 class Stats(ttk.Frame):
 	application_data=[[], [], []]
 	grids=[[],[],[]]
@@ -8,7 +10,7 @@ class Stats(ttk.Frame):
 	windower = []
 	def __init__(self,parent):
 		super().__init__()
-		categories=["rappel","précision"]
+		categories=[felix.recall,felix.precision]
 		self.windower=[]
 		cat0 = ttk.Label(parent, text="", borderwidth=1, relief="solid", width=20)
 		self.windower.append(cat0)
@@ -29,4 +31,3 @@ class Stats(ttk.Frame):
 	def update(self,data):
 		for a in range(len(data[0])):
 			self.application_data=copy.deepcopy(data)
-		print("stat done")

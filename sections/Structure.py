@@ -1,5 +1,7 @@
 from tkinter import ttk, Canvas
 import copy
+from settings import structure as felix
+from settings import UISettings as UI
 
 class Structure(ttk.Frame):
 	application_data=[[], []]
@@ -72,7 +74,7 @@ class Structure(ttk.Frame):
 
 	def build_ui(self):
 		self.canvas = Canvas(self.parent)
-		categories=["push notification"]
+		categories=[felix.pushNotification]
 		self.windower=[]
 		scrollbar = ttk.Scrollbar(self.parent, orient="vertical", command=self.canvas.yview)
 		self.canvas.configure(yscrollcommand=scrollbar.set)
@@ -112,22 +114,22 @@ class Structure(ttk.Frame):
 			self.grids[0][a].grid(row=a + 1, column=0)
 			self.grids[1][a].grid(row=a + 1, column=1)
 
-		NP = ttk.Label(self.content_frame, text="precision", relief="solid", width=40)
+		NP = ttk.Label(self.content_frame, text=UI.precision, relief="solid", width=40)
 		NP1 = ttk.Label(self.content_frame, text=str(precision[0]))
 
-		NR = ttk.Label(self.content_frame, text="rappel", relief="solid", width=40)
+		NR = ttk.Label(self.content_frame, text=UI.recall, relief="solid", width=40)
 		NR1 = ttk.Label(self.content_frame, text=str(rappel[0]))
 
-		VN = ttk.Label(self.content_frame, text="vrai negatif", relief="solid", width=40)
+		VN = ttk.Label(self.content_frame, text=UI.trueNegative, relief="solid", width=40)
 		VN1 = ttk.Label(self.content_frame, text=str(stuff[0][0]))
 
-		FN = ttk.Label(self.content_frame, text="faux negatif", relief="solid", width=40)
+		FN = ttk.Label(self.content_frame, text=UI.falseNegative, relief="solid", width=40)
 		FN1 = ttk.Label(self.content_frame, text=str(stuff[0][1]))
 
-		VP = ttk.Label(self.content_frame, text="vrai positif", relief="solid", width=40)
+		VP = ttk.Label(self.content_frame, text=UI.truePositive, relief="solid", width=40)
 		VP1 = ttk.Label(self.content_frame, text=str(stuff[0][2]))
 
-		FP = ttk.Label(self.content_frame, text="faux positif", relief="solid", width=40)
+		FP = ttk.Label(self.content_frame, text=UI.falsePositive, relief="solid", width=40)
 		FP1 = ttk.Label(self.content_frame, text=str(stuff[0][3]))
 
 		NP.grid(row=k + 2, column=0)

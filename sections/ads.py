@@ -3,6 +3,7 @@ from pickle import FALSE
 from tkinter import ttk, Canvas, LEFT, BOTH, VERTICAL, RIGHT, Y
 from tkinter.ttk import Scrollbar
 
+import settings
 
 
 class ads(ttk.Frame):
@@ -21,8 +22,6 @@ class ads(ttk.Frame):
 		precisionData=[-1.0,-1.0,-1.0,-1.0]
 		rappelData=[-1.0,-1.0,-1.0,-1.0]
 		stuff=[]
-		included = open("separated/include_more.txt","w",encoding="utf-8")
-		excluded = open("separated/exclude_more.txt","w",encoding="utf-8")
 		for a in range(1,len(self.application_data)):
 			falseP = 0
 			trueP = 0
@@ -57,10 +56,6 @@ class ads(ttk.Frame):
 			rappelData[a-1]=round(rappel,3)
 			tempo=[trueN,falseN,trueP,falseP]
 			stuff.append(tempo)
-			#print("trueP=", trueP, "falseP=", falseP, "trueN=", trueN, "falseN=", falseN)
-		excluded.close()
-		included.close()
-		print("done calculating")
 		return precisionData,rappelData,stuff
 
 	def __init__(self,parent):
@@ -72,7 +67,7 @@ class ads(ttk.Frame):
 
 	def build_ui(self):
 		self.canvas = Canvas(self.parent)
-		categories = ["rewarded", "Interstitial", "offerwall", "native"]
+		categories = [settings.AdCategories.rewarded, settings.AdCategories.Interstitial, settings.AdCategories.offerwall, settings.AdCategories.native]
 		self.windower = []
 		scrollbar = ttk.Scrollbar(self.parent,orient="vertical",command=self.canvas.yview)
 		self.canvas.configure(yscrollcommand=scrollbar.set)
@@ -119,37 +114,37 @@ class ads(ttk.Frame):
 			self.grids[3][a].grid(row=a + 1, column=3)
 			self.grids[4][a].grid(row=a + 1, column=4)
 
-		NP = ttk.Label(self.content_frame, text="precision",relief="solid",width=40)
+		NP = ttk.Label(self.content_frame, text=settings.UISettings.precision, relief="solid", width=40)
 		NP1 = ttk.Label(self.content_frame,text=str(precision[0]))
 		NP2 = ttk.Label(self.content_frame, text=str(precision[1]))
 		NP3 = ttk.Label(self.content_frame, text=str(precision[2]))
 		NP4 = ttk.Label(self.content_frame, text=str(precision[3]))
 
-		NR = ttk.Label(self.content_frame, text="rappel", relief="solid", width=40)
+		NR = ttk.Label(self.content_frame, text=settings.UISettings.recall, relief="solid", width=40)
 		NR1 = ttk.Label(self.content_frame, text=str(rappel[0]))
 		NR2 = ttk.Label(self.content_frame, text=str(rappel[1]))
 		NR3 = ttk.Label(self.content_frame, text=str(rappel[2]))
 		NR4 = ttk.Label(self.content_frame, text=str(rappel[3]))
 
-		VN = ttk.Label(self.content_frame,text="vrai negatif",relief="solid",width=40)
+		VN = ttk.Label(self.content_frame, text=settings.UISettings.trueNegative, relief="solid", width=40)
 		VN1 = ttk.Label(self.content_frame,text=str(stuff[0][0]))
 		VN2 = ttk.Label(self.content_frame, text=str(stuff[1][0]))
 		VN3 = ttk.Label(self.content_frame, text=str(stuff[2][0]))
 		VN4 = ttk.Label(self.content_frame, text=str(stuff[3][0]))
 
-		FN = ttk.Label(self.content_frame,text="faux negatif",relief="solid",width=40)
+		FN = ttk.Label(self.content_frame, text=settings.UISettings.falseNegative, relief="solid", width=40)
 		FN1 = ttk.Label(self.content_frame,text=str(stuff[0][1]))
 		FN2 = ttk.Label(self.content_frame, text=str(stuff[1][1]))
 		FN3 = ttk.Label(self.content_frame, text=str(stuff[2][1]))
 		FN4 = ttk.Label(self.content_frame, text=str(stuff[3][1]))
 
-		VP = ttk.Label(self.content_frame,text="vrai positif",relief="solid",width=40)
+		VP = ttk.Label(self.content_frame, text=settings.UISettings.truePositive, relief="solid", width=40)
 		VP1 = ttk.Label(self.content_frame,text=str(stuff[0][2]))
 		VP2 = ttk.Label(self.content_frame, text=str(stuff[1][2]))
 		VP3 = ttk.Label(self.content_frame, text=str(stuff[2][2]))
 		VP4 = ttk.Label(self.content_frame, text=str(stuff[3][2]))
 
-		FP = ttk.Label(self.content_frame,text="faux positif",relief="solid",width=40)
+		FP = ttk.Label(self.content_frame, text=settings.UISettings.falsePositive, relief="solid", width=40)
 		FP1 = ttk.Label(self.content_frame,text=str(stuff[0][3]))
 		FP2 = ttk.Label(self.content_frame, text=str(stuff[1][3]))
 		FP3 = ttk.Label(self.content_frame, text=str(stuff[2][3]))
@@ -201,9 +196,7 @@ class ads(ttk.Frame):
 		#print("ads updated")
 
 	def reset(self):
-		print("reset ads")
 		for widget in self.content_frame.winfo_children():
-			print("deleting:",widget)
 			widget.destroy()
 		self.build_ui()
 

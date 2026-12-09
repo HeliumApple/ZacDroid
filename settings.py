@@ -1,57 +1,57 @@
 class dataFrameInfo: #for import/export
-	Name="Nom"
-	Developper="Développeur"
-	DevCountry="Pays du développeur"
-	YearPublished="Année de publication"
-	NbrDownload="Nombre de téléchargements"
-	StarCount="Note appréciative"
-	Category="Catégorie"
-	ESRBGrade="ESRB"
-	RewardedAds="Publicité récompensées"
-	InterstitialAds="Publicité interstitielles"
-	Offerwall="Offerwall"
-	ConsummableMicrotransaction="Microtransaction consumable"
-	PermanentMicrotransaction="Microtransacton non consummable"
-	Subscription="Abonnement"
-	MinPrice="Montant minimum des micro-achats"
-	MaxPrice="Montant maximum des micro-achats"
-	Leaderboard="Tableaux de classement"
-	PushNotification="Notifications poussées"
+	Name=""
+	Developper=""
+	DevCountry=""
+	YearPublished=""
+	NbrDownload=""
+	StarCount=""
+	Category=""
+	ESRBGrade=""
+	RewardedAds=""
+	InterstitialAds=""
+	Offerwall=""
+	ConsummableMicrotransaction=""
+	PermanentMicrotransaction=""
+	Subscription=""
+	MinPrice=""
+	MaxPrice=""
+	Leaderboard=""
+	PushNotification=""
 
 class AnalysisInspectionFileNames:
-	RewardedAd = "TestResultFiles/spec/Filerewarded.txt"
-	ConsummableMicrotransaction = "TestResultFiles/spec/Fileconsummable.txt"
-	PermanentMicrotransaction = "TestResultFiles/spec/Filepermanent.txt"
-	IntersitialAds = "TestResultFiles/spec/Fileinterstitial_one.txt"
-	InterstitialAdsTwo = "TestResultFiles/spec/Fileinterstitial_two.txt"
-	InAppPurchase = "TestResultFiles/spec/Fileiap.txt"
-	Leaderboard = "TestResultFiles/spec/FileLeader.txt"
-	RemoveAds = "TestResultFiles/spec/FileRemoveAds.txt"
-	fileTestOne = "TestResultFiles/one/good/fileTestOne.txt"
-	fileTestTwo = "TestResultFiles/one/good/fileTestTwo.txt"
-	fileTestThree = "TestResultFiles/one/good/fileTestThree.txt"
-	fileTestFour = "TestResultFiles/one/good/fileTestFour.txt"
-	fileTestFive = "TestResultFiles/one/good/fileTestFive.txt"
-	fileTestSix = "TestResultFiles/one/good/fileTestSix.txt"
-	fileTestSeven = "TestResultFiles/one/good/fileTestSeven.txt"
-	fileTestEight = "TestResultFiles/one/good/fileTestEight.txt"
-	fileTestOneBad = "TestResultFiles/one/bad/fileTestOne.txt"
-	fileTestTwoBad = "TestResultFiles/one/bad/fileTestTwo.txt"
-	fileTestThreeBad ="TestResultFiles/one/bad/fileTestThree.txt"
-	fileTestFourBad = "TestResultFiles/one/bad/fileTestFour.txt"
-	fileTestFiveBad = "TestResultFiles/one/bad/fileTestFive.txt"
-	fileTestSixBad = "TestResultFiles/one/bad/fileTestSix.txt"
-	fileTestSevenBad = "TestResultFiles/one/bad/fileTestSeven.txt"
-	fileTestEightBad = "TestResultFiles/one/bad/fileTestEight.txt"
+	RewardedAd = ""
+	ConsummableMicrotransaction = ""
+	PermanentMicrotransaction = ""
+	IntersitialAds = ""
+	InterstitialAdsTwo = ""
+	InAppPurchase = ""
+	Leaderboard = ""
+	RemoveAds = ""
+	fileTestOne = ""
+	fileTestTwo = ""
+	fileTestThree = ""
+	fileTestFour = ""
+	fileTestFive = ""
+	fileTestSix = ""
+	fileTestSeven = ""
+	fileTestEight = ""
+	fileTestOneBad = ""
+	fileTestTwoBad = ""
+	fileTestThreeBad =""
+	fileTestFourBad = ""
+	fileTestFiveBad = ""
+	fileTestSixBad = ""
+	fileTestSevenBad = ""
+	fileTestEightBad = ""
 
-	fileTestOneb = "TestResultFiles/two/good/fileTestOne.txt"
-	fileTestTwob = "TestResultFiles/two/good/fileTestTwo.txt"
-	fileTestThreeb = "TestResultFiles/two/good/fileTestThree.txt"
-	fileTestFourb = "TestResultFiles/two/good/fileTestFour.txt"
-	fileTestFiveb = "TestResultFiles/two/good/fileTestFive.txt"
-	fileTestSixb = "TestResultFiles/two/good/fileTestSix.txt"
-	fileTestSevenb = "TestResultFiles/two/good/fileTestSeven.txt"
-	fileTestEightb = "TestResultFiles/two/good/fileTestEight.txt"
+	fileTestOneb = ""
+	fileTestTwob = ""
+	fileTestThreeb = ""
+	fileTestFourb = ""
+	fileTestFiveb = ""
+	fileTestSixb = ""
+	fileTestSevenb = ""
+	fileTestEightb = ""
 	fileTestOnebBad = "TestResultFiles/two/bad/fileTestOne.txt"
 	fileTestTwobBad = "TestResultFiles/two/bad/fileTestTwo.txt"
 	fileTestThreebBad ="TestResultFiles/two/bad/fileTestThree.txt"
@@ -164,6 +164,7 @@ class googlePlayScrapperSettings:
 	contentRating="contentRating"
 	title="title"
 	inAppProductPrice="inAppProductPrice"
+	privacy="privacyPolicy"
 
 class dataset:
 	fileName="datasets/donne_vrai_phase_fin_whatC.xlsx"
@@ -177,34 +178,45 @@ class DataSettings:
 	structure="structure"
 
 class DatabaseSettings:
-	YearPubName = "Année de publication"
-	devName="Développeur"
-	TitleName="Titre du jeu (Android)"
-	VersionName="Version testée"
+	dataSheet="Données (total)"
+	secondSheet="Sheet1"
 
-	MicrotransactionName="Détails des microtransactions observées"
-	AdName="Types de publicités "
-	MechanicName="Mécaniques associées à la structure du jeu"
-	SocialMechanicsName="Mécaniques associées à la sociabilité"
+	YearPubName = "Q2.5_5"
+	devName="Q2.5_4"
+	TitleName="Q2.2_1"
+	status="Q3.2"
+	statusFree="gratuit"
+	statusPaid="payant"
+	VersionName="Q2.8_1"
 
-	ConsummableMicrotransactionChecks=["Consumable"]
-	PermanentMicrotransactionChecks=["Non-consumable","Retrait des publicités","Vente du jeu complet"]
-	SubMicrotransactionChecks=["Abonnement"]
+	MicrotransactionName="Q3.8"
+	AdName="Q4.3"
+	adPresence="Q4.2"
+	MechanicName="Q5.2"
+	SocialMechanicsName="Q5.5"
+	notificationPermissionName="Q6.15"
+	idName="Q2.3.1"
 
-	RewardedAdChecks=["Publicité rewarded Video Ads"]
-	InterstitialAdChecks=["Publicité interstitielle"]
-	NativeAdsChecks=["Publicité intégrée"]
-	OfferwallChecks=["offerwall"]
-	InteractiveAdChecks=["Publicité interactive"]
+	ConsummableMicrotransactionChecks=['Biens non durables','Monnaie','Items aléatoires']
+	PermanentMicrotransactionChecks=['Biens durables','Vente de chapitres ou de sections de jeu','Retrait des publicités']
+	SubMicrotransactionChecks=['abonnement']
+	removeAds=['Retrait des publicités']
 
-	notificationChecks=["Notifications poussées"]
+	RewardedAdChecks=['récompenses']
+	InterstitialAdChecks=['interstitielle']
+	NativeAdsChecks=['intégrée']
+	OfferwallChecks=['Mur d’offres']
+	InteractiveAdChecks=['interactive']
 
-	leaderboardChecks=["Tableaux de classement"]
+	notificationChecks=['notifications']
+	notificationPermissionChecks=['notifications']
+
+	leaderboardChecks=['classement']
 
 class result:
 	resultFile = "result.json"
 
-class UIText:
+class UISettings:
 	microtransactionTab="microtransaction"
 	AdTab="publicités"
 	GeneralTab="informations general"
@@ -218,5 +230,48 @@ class UIText:
 	analyse="analyse"
 	loadResult="load results"
 
+	precision="precision"
+	recall="recall"
+	truePositive="True positive"
+	falsePositive="False positive"
+	trueNegative="True negative"
+	falseNegative="False negative"
+
+	wrong="red"
+	good="green"
+	neutral="#fff"
+
 class appSettings:
 	GUI=False #Use GUI?
+	jadx=True #was jadx used?
+
+class AdCategories:
+	rewarded="rewarded"
+	Interstitial="Interstitial"
+	offerwall="offerwall"
+	native="native"
+
+class generalCategories:
+	dev="Développeur"
+	yearPublished="Année de publication"
+	download="Nombre de téléchargement"
+	score="Note appréciative"
+	category="Catégorie"
+	ESRB="ESRB",
+	privacy="Privacy policy"
+
+class microtransaction:
+	consummable="consommable"
+	permanent="non-consommable"
+	subscription="abonnement"
+	removeAds="remove ads"
+
+class social:
+	leaderboard="leaderboard"
+
+class stat:
+	recall="rappel"
+	precision="precision"
+
+class structure:
+	pushNotification="push notification"

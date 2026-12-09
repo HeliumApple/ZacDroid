@@ -1,5 +1,7 @@
 import copy
 from tkinter import ttk, Canvas
+from settings import microtransaction as felix
+from settings import UISettings as UI
 
 
 class IAP(ttk.Frame):
@@ -61,7 +63,7 @@ class IAP(ttk.Frame):
 
 	def build_ui(self):
 		self.canvas = Canvas(self.parent)
-		categories = ["consommable", "non-consommable", "abonnement", "remove ads"]
+		categories = [felix.consummable, felix.permanent, felix.subscription, felix.removeAds]
 		self.windower = []
 		scrollbar = ttk.Scrollbar(self.parent, orient="vertical", command=self.canvas.yview)
 		self.canvas.configure(yscrollcommand=scrollbar.set)
@@ -107,37 +109,37 @@ class IAP(ttk.Frame):
 			self.grids[3][a].grid(row=a + 1, column=3)
 			self.grids[4][a].grid(row=a + 1, column=4)
 
-		NPA  = ttk.Label(self.content_frame, text="precision", relief="solid", width=40)
+		NPA  = ttk.Label(self.content_frame, text=UI.precision, relief="solid", width=40)
 		NP1A  = ttk.Label(self.content_frame, text=str(precision[0]))
 		NP2A  = ttk.Label(self.content_frame, text=str(precision[1]))
 		NP3A  = ttk.Label(self.content_frame, text=str(precision[2]))
 		NP4A = ttk.Label(self.content_frame, text=str(precision[3]))
 
-		NRA  = ttk.Label(self.content_frame, text="rappel", relief="solid", width=40)
+		NRA  = ttk.Label(self.content_frame, text=UI.recall, relief="solid", width=40)
 		NR1A  = ttk.Label(self.content_frame, text=str(rappel[0]))
 		NR2A  = ttk.Label(self.content_frame, text=str(rappel[1]))
 		NR3A  = ttk.Label(self.content_frame, text=str(rappel[2]))
 		NR4A = ttk.Label(self.content_frame, text=str(rappel[3]))
 
-		VN = ttk.Label(self.content_frame, text="vrai negatif", relief="solid", width=40)
+		VN = ttk.Label(self.content_frame, text=UI.trueNegative, relief="solid", width=40)
 		VN1 = ttk.Label(self.content_frame, text=str(stuff[0][0]))
 		VN2 = ttk.Label(self.content_frame, text=str(stuff[1][0]))
 		VN3 = ttk.Label(self.content_frame, text=str(stuff[2][0]))
 		VN4 = ttk.Label(self.content_frame, text=str(stuff[3][0]))
 
-		FN = ttk.Label(self.content_frame, text="faux negatif", relief="solid", width=40)
+		FN = ttk.Label(self.content_frame, text=UI.falseNegative, relief="solid", width=40)
 		FN1 = ttk.Label(self.content_frame, text=str(stuff[0][1]))
 		FN2 = ttk.Label(self.content_frame, text=str(stuff[1][1]))
 		FN3 = ttk.Label(self.content_frame, text=str(stuff[2][1]))
 		FN4 = ttk.Label(self.content_frame, text=str(stuff[3][1]))
 
-		VP = ttk.Label(self.content_frame, text="vrai positif", relief="solid", width=40)
+		VP = ttk.Label(self.content_frame, text=UI.truePositive, relief="solid", width=40)
 		VP1 = ttk.Label(self.content_frame, text=str(stuff[0][2]))
 		VP2 = ttk.Label(self.content_frame, text=str(stuff[1][2]))
 		VP3 = ttk.Label(self.content_frame, text=str(stuff[2][2]))
 		VP4 = ttk.Label(self.content_frame, text=str(stuff[3][2]))
 
-		FP = ttk.Label(self.content_frame, text="faux positif", relief="solid", width=40)
+		FP = ttk.Label(self.content_frame, text=UI.falsePositive, relief="solid", width=40)
 		FP1 = ttk.Label(self.content_frame, text=str(stuff[0][3]))
 		FP2 = ttk.Label(self.content_frame, text=str(stuff[1][3]))
 		FP3 = ttk.Label(self.content_frame, text=str(stuff[2][3]))

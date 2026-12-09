@@ -4,6 +4,7 @@ from tkinter import ttk, Canvas, LEFT, BOTH, VERTICAL, RIGHT, Y
 from tkinter.ttk import Scrollbar
 
 import Model
+from settings import UISettings  as UI
 #import ModelLinux
 
 
@@ -56,7 +57,6 @@ class test2(ttk.Frame):
 			rappelData[a-1]=round(rappel,3)
 			tempo=[trueN,falseN,trueP,falseP]
 			stuff.append(tempo)
-			#print("trueP=", trueP, "falseP=", falseP, "trueN=", trueN, "falseN=", falseN)
 		return precisionData,rappelData,stuff
 
 	def __init__(self,parent):
@@ -124,7 +124,7 @@ class test2(ttk.Frame):
 			self.grids[7][a].grid(row=a + 1, column=7)
 			self.grids[8][a].grid(row=a + 1, column=8)
 
-		NP = ttk.Label(self.content_frame, text="precision",relief="solid",width=40)
+		NP = ttk.Label(self.content_frame, text=UI.precision,relief="solid",width=40)
 		NP1 = ttk.Label(self.content_frame,text=str(precision[0]))
 		NP2 = ttk.Label(self.content_frame, text=str(precision[1]))
 		NP3 = ttk.Label(self.content_frame, text=str(precision[2]))
@@ -134,7 +134,7 @@ class test2(ttk.Frame):
 		NP7 = ttk.Label(self.content_frame, text=str(precision[6]))
 		NP8 = ttk.Label(self.content_frame, text=str(precision[7]))
 
-		NR = ttk.Label(self.content_frame, text="rappel", relief="solid", width=40)
+		NR = ttk.Label(self.content_frame, text=UI.recall, relief="solid", width=40)
 		NR1 = ttk.Label(self.content_frame, text=str(rappel[0]))
 		NR2 = ttk.Label(self.content_frame, text=str(rappel[1]))
 		NR3 = ttk.Label(self.content_frame, text=str(rappel[2]))
@@ -144,7 +144,7 @@ class test2(ttk.Frame):
 		NR7 = ttk.Label(self.content_frame, text=str(rappel[6]))
 		NR8 = ttk.Label(self.content_frame, text=str(rappel[7]))
 
-		VN = ttk.Label(self.content_frame, text="vrai negatif", relief="solid", width=40)
+		VN = ttk.Label(self.content_frame, text=UI.trueNegative, relief="solid", width=40)
 		VN1 = ttk.Label(self.content_frame, text=str(stuff[0][0]))
 		VN2 = ttk.Label(self.content_frame, text=str(stuff[1][0]))
 		VN3 = ttk.Label(self.content_frame, text=str(stuff[2][0]))
@@ -154,7 +154,7 @@ class test2(ttk.Frame):
 		VN7 = ttk.Label(self.content_frame, text=str(stuff[6][0]))
 		VN8 = ttk.Label(self.content_frame, text=str(stuff[7][0]))
 
-		FN = ttk.Label(self.content_frame, text="faux negatif", relief="solid", width=40)
+		FN = ttk.Label(self.content_frame, text=UI.falseNegative, relief="solid", width=40)
 		FN1 = ttk.Label(self.content_frame, text=str(stuff[0][1]))
 		FN2 = ttk.Label(self.content_frame, text=str(stuff[1][1]))
 		FN3 = ttk.Label(self.content_frame, text=str(stuff[2][1]))
@@ -164,7 +164,7 @@ class test2(ttk.Frame):
 		FN7 = ttk.Label(self.content_frame, text=str(stuff[6][1]))
 		FN8 = ttk.Label(self.content_frame, text=str(stuff[7][1]))
 
-		VP = ttk.Label(self.content_frame, text="vrai positif", relief="solid", width=40)
+		VP = ttk.Label(self.content_frame, text=UI.truePositive, relief="solid", width=40)
 		VP1 = ttk.Label(self.content_frame, text=str(stuff[0][2]))
 		VP2 = ttk.Label(self.content_frame, text=str(stuff[1][2]))
 		VP3 = ttk.Label(self.content_frame, text=str(stuff[2][2]))
@@ -174,7 +174,7 @@ class test2(ttk.Frame):
 		VP7 = ttk.Label(self.content_frame, text=str(stuff[6][2]))
 		VP8 = ttk.Label(self.content_frame, text=str(stuff[7][2]))
 
-		FP = ttk.Label(self.content_frame, text="faux positif", relief="solid", width=40)
+		FP = ttk.Label(self.content_frame, text=UI.falsePositive, relief="solid", width=40)
 		FP1 = ttk.Label(self.content_frame, text=str(stuff[0][3]))
 		FP2 = ttk.Label(self.content_frame, text=str(stuff[1][3]))
 		FP3 = ttk.Label(self.content_frame, text=str(stuff[2][3]))

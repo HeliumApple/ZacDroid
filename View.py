@@ -12,7 +12,6 @@ from sections.IAP import IAP
 from sections.ads import ads
 from sections.general import general
 from sections.Structure import Structure
-from sections.stats.StatIAP import StatIAP
 from sections.social import Social
 from sections.term_test import test
 from sections.term_test2 import test2
@@ -60,7 +59,6 @@ class View(ttk.Frame):
 			self.folder=foldername
 
 		def showIAP(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_iap = self.controller.getIAP()
@@ -75,7 +73,6 @@ class View(ttk.Frame):
 			ads.addApp(self.tabs[1])
 
 		def showGen(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_gen = self.controller.getGen()
@@ -83,7 +80,6 @@ class View(ttk.Frame):
 			general.addApp(self.tabs[2])
 
 		def showStruct(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_struct = self.controller.getStruct()
@@ -148,6 +144,8 @@ class View(ttk.Frame):
 				showTest3(tab8)
 
 		def ShowAll():
+			# show all tabs at the same time
+			# Cause problem with large amount of data, usage is not recommended
 			if self.controller:
 				self.configure()
 				application_data_iap = self.controller.getIAP()
@@ -202,14 +200,14 @@ class View(ttk.Frame):
 		tab7 = ttk.Frame(self.tabControl)
 		tab8 = ttk.Frame(self.tabControl)
 
-		self.tabControl.add(tab1, text=settings.UIText.microtransactionTab)
-		self.tabControl.add(tab2, text=settings.UIText.AdTab)
-		self.tabControl.add(tab3, text=settings.UIText.GeneralTab)
-		self.tabControl.add(tab4, text=settings.UIText.StructureTab)
-		self.tabControl.add(tab5, text=settings.UIText.SocialTab)
-		self.tabControl.add(tab6,text=settings.UIText.TestOneTab)
-		self.tabControl.add(tab7,text=settings.UIText.TestTwoTab)
-		self.tabControl.add(tab8,text=settings.UIText.TestThreeTab)
+		self.tabControl.add(tab1, text=settings.UISettings.microtransactionTab)
+		self.tabControl.add(tab2, text=settings.UISettings.AdTab)
+		self.tabControl.add(tab3, text=settings.UISettings.GeneralTab)
+		self.tabControl.add(tab4, text=settings.UISettings.StructureTab)
+		self.tabControl.add(tab5, text=settings.UISettings.SocialTab)
+		self.tabControl.add(tab6, text=settings.UISettings.TestOneTab)
+		self.tabControl.add(tab7, text=settings.UISettings.TestTwoTab)
+		self.tabControl.add(tab8, text=settings.UISettings.TestThreeTab)
 		self.tabControl.pack(expand=1, fill="both")
 
 		self.tabs.append(IAP(tab1))
@@ -221,10 +219,8 @@ class View(ttk.Frame):
 		self.tabs.append(test2(tab7))
 		self.tabs.append(test3(tab8))
 
-		#todo: make names generic
-		#select_folder = Button(Button_frame,text=settings.UIText.selection,command=SelectAppFolder)
-		Analyse_button = Button(Button_frame,text=settings.UIText.analyse,command=Analyse)
-		select_truth = Button(Button_frame,text=settings.UIText.loadResult,command=LoadResultsFromFile)
+		Analyse_button = Button(Button_frame, text=settings.UISettings.analyse, command=Analyse)
+		select_truth = Button(Button_frame, text=settings.UISettings.loadResult, command=LoadResultsFromFile)
 		scrollbar=Scrollbar(self,orient=VERTICAL)
 
 		Analyse_button.pack()

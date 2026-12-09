@@ -1,6 +1,7 @@
 from tkinter import ttk, Canvas
 import copy
 
+from settings import generalCategories as felix
 
 class general(ttk.Frame):
 	application_data=[[], [], [], [], [], [], [], []]
@@ -23,7 +24,7 @@ class general(ttk.Frame):
 
 	def build_ui(self):
 		self.canvas = Canvas(self.parent)
-		categories=["Développeur","Année de publication","Nombre de téléchargement","Note appréciative","Catégorie","ESRB","Privacy policy"]
+		categories=[felix.dev, felix.yearPublished, felix.download, felix.score, felix.category, felix.ESRB, felix.ESRB]
 		self.windower=[]
 		scrollbar = ttk.Scrollbar(self.parent, orient="vertical", command=self.canvas.yview)
 		self.canvas.configure(yscrollcommand=scrollbar.set)
