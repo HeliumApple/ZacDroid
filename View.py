@@ -1,11 +1,11 @@
 import tkinter
 from tkinter import ttk, Frame, Button, filedialog, VERTICAL, RIGHT, Y, LEFT, BOTH
 from tkinter.ttk import Scrollbar
-#REMOVE TK
 from contextlib import contextmanager
 
 import loguru
 
+import settings
 from Model import Model, test2, test3
 from sections import general
 from sections.IAP import IAP
@@ -39,38 +39,17 @@ class View(ttk.Frame):
 
 	def __init__(self,parent):
 
-		def SelectTruthFolder():
-			#TODO: make names generic
-			f = open("result.json")
-			#TODO: make name generic
+		def LoadResultsFromFile():
+			f = open(settings.result.resultFile)
 			self.controller.importJSON(f.read())
-
-
-			# filename = filedialog.askopenfilename()
-			# print("filename is:",filename)
-			# ##TODO: find a better way than this mess
-			# #filename=filename.replace("/","\\")
-			# filename = filename.replace("\\", "O")
-			# #foldername=foldername+"\\"
-			# self.truth=filename
 
 		@loguru_disable("androguard")
 		def Analyse():
-			self.folder="emptydelme/"
+			self.folder=settings.AnalysisSettings.AppFolder
 			if self.controller:
 
 				for folder in self.folders:
 					self.controller.analyse(folder)
-
-				#self.controller.analyse(self.folder)
-				#f = open("result.json")
-				#fileJSON=f.read()
-				#self.controller.importJSON(fileJSON)
-				#data=self.controller.getApps()
-				# #showAds(a)
-				# print(data)
-				# ShowAll()
-
 
 		def SelectAppFolder():
 			foldername = filedialog.askdirectory()
@@ -79,7 +58,6 @@ class View(ttk.Frame):
 			foldername=foldername+"\\"
 			self.folders.append(foldername)
 			self.folder=foldername
-			#print(self.folders)
 
 		def showIAP(tab_frame):
 			#self.configure()
@@ -90,7 +68,6 @@ class View(ttk.Frame):
 			IAP.addApp(self.tabs[0])
 
 		def showAds(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_ads = self.controller.getAds()
@@ -114,7 +91,6 @@ class View(ttk.Frame):
 			Structure.addApp(self.tabs[3])
 
 		def showSocial(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_social = self.controller.getSocial()
@@ -122,7 +98,6 @@ class View(ttk.Frame):
 			Social.addApp(self.tabs[4])
 
 		def showTest(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_test = self.controller.getTest()
@@ -130,7 +105,6 @@ class View(ttk.Frame):
 			test.addApp(self.tabs[5])
 
 		def showTest2(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_test2 = self.controller.getTest2()
@@ -138,7 +112,6 @@ class View(ttk.Frame):
 			test2.addApp(self.tabs[6])
 
 		def showTest3(tab_frame):
-			#self.configure()
 			if hasattr(tab_frame, 'content_loaded') and tab_frame.content_loaded:
 				return
 			application_data_test3 = self.controller.getTest3()
@@ -229,15 +202,14 @@ class View(ttk.Frame):
 		tab7 = ttk.Frame(self.tabControl)
 		tab8 = ttk.Frame(self.tabControl)
 
-		#TODO: generalize names
-		self.tabControl.add(tab1, text='microtransactions')
-		self.tabControl.add(tab2, text='publicités')
-		self.tabControl.add(tab3, text='informations general')
-		self.tabControl.add(tab4, text='Structure')
-		self.tabControl.add(tab5, text="Social")
-		self.tabControl.add(tab6,text="tests 1")
-		self.tabControl.add(tab7,text="tests 2")
-		self.tabControl.add(tab8,text="tests 3")
+		self.tabControl.add(tab1, text=settings.UIText.microtransactionTab)
+		self.tabControl.add(tab2, text=settings.UIText.AdTab)
+		self.tabControl.add(tab3, text=settings.UIText.GeneralTab)
+		self.tabControl.add(tab4, text=settings.UIText.StructureTab)
+		self.tabControl.add(tab5, text=settings.UIText.SocialTab)
+		self.tabControl.add(tab6,text=settings.UIText.TestOneTab)
+		self.tabControl.add(tab7,text=settings.UIText.TestTwoTab)
+		self.tabControl.add(tab8,text=settings.UIText.TestThreeTab)
 		self.tabControl.pack(expand=1, fill="both")
 
 		self.tabs.append(IAP(tab1))
@@ -250,13 +222,13 @@ class View(ttk.Frame):
 		self.tabs.append(test3(tab8))
 
 		#todo: make names generic
-		select_folder = Button(Button_frame,text="selection",command=SelectAppFolder)
-		Analyse_button = Button(Button_frame,text="analyse",command=Analyse)
-		select_truth = Button(Button_frame,text="load results",command=SelectTruthFolder)
+		#select_folder = Button(Button_frame,text=settings.UIText.selection,command=SelectAppFolder)
+		Analyse_button = Button(Button_frame,text=settings.UIText.analyse,command=Analyse)
+		select_truth = Button(Button_frame,text=settings.UIText.loadResult,command=LoadResultsFromFile)
 		scrollbar=Scrollbar(self,orient=VERTICAL)
 
 		Analyse_button.pack()
-		select_folder.pack()
+		#select_folder.pack()
 		select_truth.pack()
 		scrollbar.pack(side=tkinter.RIGHT,fill=tkinter.Y)
 

@@ -32,7 +32,7 @@ class Controller:
 
 	def analyse_cli(self,folder):
 		self.model.analyse_allT(folder,True)
-		f=open(settings.resultFile,"a")
+		f=open(settings.result.resultFile,"a")
 		res=self.model.get_data_export()
 		f.write(res)
 		f.close()
