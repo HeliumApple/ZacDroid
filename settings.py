@@ -52,37 +52,37 @@ class AnalysisInspectionFileNames:
 	fileTestSixb = ""
 	fileTestSevenb = ""
 	fileTestEightb = ""
-	fileTestOnebBad = "TestResultFiles/two/bad/fileTestOne.txt"
-	fileTestTwobBad = "TestResultFiles/two/bad/fileTestTwo.txt"
-	fileTestThreebBad ="TestResultFiles/two/bad/fileTestThree.txt"
-	fileTestFourbBad = "TestResultFiles/two/bad/fileTestFour.txt"
-	fileTestFivebBad = "TestResultFiles/two/bad/fileTestFive.txt"
-	fileTestSixbBad = "TestResultFiles/two/bad/fileTestSix.txt"
-	fileTestSevenbBad = "TestResultFiles/two/bad/fileTestSeven.txt"
-	fileTestEightbBad = "TestResultFiles/two/bad/fileTestEight.txt"
+	fileTestOnebBad = ""
+	fileTestTwobBad = ""
+	fileTestThreebBad =""
+	fileTestFourbBad = ""
+	fileTestFivebBad = ""
+	fileTestSixbBad = ""
+	fileTestSevenbBad = ""
+	fileTestEightbBad = ""
 
-	fileTestOnec = "TestResultFiles/three/good/fileTestOne.txt"
-	fileTestTwoc = "TestResultFiles/three/good/fileTestTwo.txt"
-	fileTestThreec = "TestResultFiles/three/good/fileTestThree.txt"
-	fileTestFourc = "TestResultFiles/three/good/fileTestFour.txt"
-	fileTestFivec = "TestResultFiles/three/good/fileTestFive.txt"
-	fileTestSixc = "TestResultFiles/three/good/fileTestSix.txt"
-	fileTestSevenc = "TestResultFiles/three/good/fileTestSeven.txt"
-	fileTestEightc = "TestResultFiles/three/good/fileTestEight.txt"
-	fileTestOnecBad = "TestResultFiles/three/bad/fileTestOne.txt"
-	fileTestTwocBad = "TestResultFiles/three/bad/fileTestTwo.txt"
-	fileTestThreecBad = "TestResultFiles/three/bad/fileTestThree.txt"
-	fileTestFourcBad ="TestResultFiles/three/bad/fileTestFour.txt"
-	fileTestFivecBad = "TestResultFiles/three/bad/fileTestFive.txt"
-	fileTestSixcBad = "TestResultFiles/three/bad/fileTestSix.txt"
-	fileTestSevencBad = "TestResultFiles/three/bad/fileTestSeven.txt"
-	fileTestEightcBad = "TestResultFiles/three/bad/fileTestEight.txt"
+	fileTestOnec = ""
+	fileTestTwoc = ""
+	fileTestThreec = ""
+	fileTestFourc = ""
+	fileTestFivec = ""
+	fileTestSixc = ""
+	fileTestSevenc = ""
+	fileTestEightc = ""
+	fileTestOnecBad = ""
+	fileTestTwocBad = ""
+	fileTestThreecBad = ""
+	fileTestFourcBad =""
+	fileTestFivecBad = ""
+	fileTestSixcBad = ""
+	fileTestSevencBad = ""
+	fileTestEightcBad = ""
 
 class JadxLocationInfo:
 	#file info for decompilation performed with Jadx
 	class Linux:
 		manifest = "/resources/AndroidManifest.xml"
-		sourceCode = "/sources/com"
+		sourceCode = "/sources"
 		Resources = "/resources"
 
 	class Windows:
@@ -94,7 +94,7 @@ class DexLocationInfo:
 	# file info for decompilation performed with Dex2Jar and Quiltflower
 	class Linux:
 		manifest = "/unpacked/AndroidManifest.xml"
-		decExtension = "/merged"
+		decExtension = "/decompiled"
 		unpackExtension = "/unpacked"
 
 	class Windows:
@@ -103,16 +103,16 @@ class DexLocationInfo:
 		unpackExtension = "\\unpacked"
 
 class translation:
-	translationFile="extra/all_free_ids_named_translation.txt"
+	translationFile="" #file containing the name of the app and their corresponding ID
 
 class AnalysisSettings:
 	mainExclusion=[]
-	FileExtension=".java"
+	FileExtension=".java"#only files with this extension will be analyzed
 	LineByLine=True
-	AppFolder="../finap_apps_apk_free/decompiled_work_dir/jadx_decompiled/"
+	AppFolder="" #folder containing the decompiled code of the apps
 
 class AnalysisPatterns:
-	NotificationPermission="android.permission.POST_NOTIFICATIONS"
+	NotificationPermission="S"
 	consummable=""
 	permanentPattern=""
 	subPattern=""
@@ -149,9 +149,9 @@ class AnalysisPatterns:
 	test24=""
 
 class Separation:
-	Dataset="datasets/donne_vrai_phase_fin_whatC.xlsx"
-	DecompiledAppsID="decompiled_apps_ids"
-	OutputFolder="notification"
+	Dataset="" #dataset file to be used
+	DecompiledAppsID="" #file containing the IDs of the application to be inspected
+	OutputFolder=""
 	includeFileName="include.txt"
 	excludeFileName="exclude.txt"
 
@@ -167,7 +167,7 @@ class googlePlayScrapperSettings:
 	privacy="privacyPolicy"
 
 class dataset:
-	fileName="datasets/donne_vrai_phase_fin_whatC.xlsx"
+	fileName="" #file containing the apps and their anti-features
 
 class DataSettings:
 	IAP="IAP"
@@ -178,56 +178,57 @@ class DataSettings:
 	structure="structure"
 
 class DatabaseSettings:
-	dataSheet="Données (total)"
-	secondSheet="Sheet1"
+	dataSheet="" #name of the sheets used in the excel file
+	secondSheet=""
 
-	YearPubName = "Q2.5_5"
-	devName="Q2.5_4"
-	TitleName="Q2.2_1"
-	status="Q3.2"
-	statusFree="gratuit"
-	statusPaid="payant"
-	VersionName="Q2.8_1"
+	#name of the columns used for each information
+	YearPubName = "Q2.5_5" #year published
+	devName="Q2.5_4" #name of the dev
+	TitleName="Q2.2_1" #name of the app
+	status="Q3.2" #is the app free or paid?
+	statusFree="" #free
+	statusPaid="" #paid
+	VersionName="" #version of the app
 
-	MicrotransactionName="Q3.8"
-	AdName="Q4.3"
-	adPresence="Q4.2"
-	MechanicName="Q5.2"
-	SocialMechanicsName="Q5.5"
-	notificationPermissionName="Q6.15"
-	idName="Q2.3.1"
+	MicrotransactionName="" #list of microtransaction types
+	AdName="" #list of advert types
+	adPresence="" #is there ads in the app?
+	MechanicName="" #list of anti-features related to the mechanics of the apps
+	SocialMechanicsName="" #Social mechanics of the app, eg: leaderboard
+	notificationPermissionName="Q6.15" #Does the app have permission to send notification?
+	idName="" #Id of the app
 
-	ConsummableMicrotransactionChecks=['Biens non durables','Monnaie','Items aléatoires']
-	PermanentMicrotransactionChecks=['Biens durables','Vente de chapitres ou de sections de jeu','Retrait des publicités']
-	SubMicrotransactionChecks=['abonnement']
-	removeAds=['Retrait des publicités']
+	ConsummableMicrotransactionChecks=[]
+	PermanentMicrotransactionChecks=[]
+	SubMicrotransactionChecks=[]
+	removeAds=[]
 
-	RewardedAdChecks=['récompenses']
-	InterstitialAdChecks=['interstitielle']
-	NativeAdsChecks=['intégrée']
-	OfferwallChecks=['Mur d’offres']
-	InteractiveAdChecks=['interactive']
+	RewardedAdChecks=[]
+	InterstitialAdChecks=[]
+	NativeAdsChecks=[]
+	OfferwallChecks=[]
+	InteractiveAdChecks=[]
 
-	notificationChecks=['notifications']
-	notificationPermissionChecks=['notifications']
+	notificationChecks=[]
+	notificationPermissionChecks=[]
 
-	leaderboardChecks=['classement']
+	leaderboardChecks=[]
 
 class result:
-	resultFile = "result.json"
+	resultFile = "result.json" #name of the file that will be used to export the final data
 
 class UISettings:
-	microtransactionTab="microtransaction"
-	AdTab="publicités"
-	GeneralTab="informations general"
-	StructureTab="Structure"
+	microtransactionTab="Microtransaction"
+	AdTab="Adverts"
+	GeneralTab="General information"
+	StructureTab="Mechanics"
 	SocialTab="Social"
 	TestOneTab="tests 1"
 	TestTwoTab="tests 2"
 	TestThreeTab="tests 3"
 
 	selection="selection"
-	analyse="analyse"
+	analyse="analyze"
 	loadResult="load results"
 
 	precision="precision"
@@ -246,32 +247,32 @@ class appSettings:
 	jadx=True #was jadx used?
 
 class AdCategories:
-	rewarded="rewarded"
-	Interstitial="Interstitial"
-	offerwall="offerwall"
-	native="native"
+	rewarded=""
+	Interstitial=""
+	offerwall=""
+	native=""
 
 class generalCategories:
-	dev="Développeur"
-	yearPublished="Année de publication"
-	download="Nombre de téléchargement"
-	score="Note appréciative"
-	category="Catégorie"
-	ESRB="ESRB",
-	privacy="Privacy policy"
+	dev=""
+	yearPublished=""
+	download=""
+	score=""
+	category=""
+	ESRB="",
+	privacy=""
 
 class microtransaction:
-	consummable="consommable"
-	permanent="non-consommable"
-	subscription="abonnement"
-	removeAds="remove ads"
+	consummable=""
+	permanent=""
+	subscription=""
+	removeAds=""
 
 class social:
-	leaderboard="leaderboard"
+	leaderboard=""
 
 class stat:
 	recall="rappel"
 	precision="precision"
 
 class structure:
-	pushNotification="push notification"
+	pushNotification=""
